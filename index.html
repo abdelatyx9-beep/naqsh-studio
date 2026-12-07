@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>فوتو نقش</title>
-<meta name="description" content="فوتو نقش — محرر صور وتصاميم ومونتاج بالعربي يعمل في المتصفح، مع أدوات واختصارات Photoshop و Illustrator.">
+<title>نقش ستوديو</title>
+<meta name="description" content="نقش ستوديو — استوديو تصميم ورسم ومونتاج احترافي بالعربي يعمل في المتصفح، بكل أدوات الرسم المتجهي وتعديل الصور.">
 <meta name="theme-color" content="#1d2026">
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -454,7 +454,7 @@ body{padding:0!important}
 #app{border:0;border-radius:0}
 .topbar{height:32px;gap:6px;padding:0 6px}
 .brand{font-size:15px;gap:6px}
-.brand .pslogo{width:22px;height:22px;border-radius:4px;background:#001e36;border:1.5px solid #31a8ff;color:#31a8ff;display:grid;place-items:center;font:700 11px/1 var(--f-ui);letter-spacing:-.02em}
+.brand .pslogo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#e7b04a,#b9821c);border:0;color:#1b1406;display:grid;place-items:center;font:700 11px/1 var(--f-ui);letter-spacing:-.02em}
 .brand svg{display:none}
 .menu-btn{padding:4px 9px;font-size:12.5px;border-radius:3px}
 .btn{border-radius:4px}
@@ -664,7 +664,7 @@ body{padding:0!important}
 .aix-guide{display:flex;flex-direction:column;gap:10px}
 .aix-head{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(135deg,#0f2b45,#16486e);color:#fff}
 .aix-head p{margin:2px 0 0;font-size:12px;opacity:.85}
-.aix-logo{width:48px;height:48px;flex:none;display:grid;place-items:center;border:2px solid #ff9a00;background:#2b1500;color:#ff9a00;font:700 22px var(--f-mono);border-radius:6px}
+.aix-logo{width:48px;height:48px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;border-radius:12px}.aix-logo svg{width:28px;height:28px}
 .aix-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .aix-bar input{flex:1;min-width:140px;padding:6px 10px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel)}
 .aix-guide h4{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
@@ -682,12 +682,29 @@ body{padding:0!important}
 .aix-form textarea{width:100%;font-family:var(--f-ui);padding:6px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel)}
 .aix-form select{width:100%}
 @media (max-width:520px){.aix-grid{grid-template-columns:1fr}}
+
+.tool.aix-keys svg{width:18px;height:18px}
+/* polished flyouts */
+.tflyout{border-radius:12px;padding:6px;min-width:260px;max-height:calc(100vh - 16px);overflow-y:auto;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04);animation:tfIn .12s ease-out}
+@keyframes tfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tf-head{font-size:11.5px;font-weight:600;color:var(--dim);padding:5px 10px 7px;border-bottom:1px solid var(--line);margin-bottom:4px;letter-spacing:.2px}
+.tflyout button{border-radius:8px;padding:7px 10px;transition:background .1s}
+.tflyout button kbd{background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 5px;direction:ltr}
+.tflyout button:hover kbd{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+#toolbar .tool{border-radius:8px}
+#toolbar .tool.on{box-shadow:inset 0 0 0 1px var(--accent-line)}
+.aix-guide h4{border-top:1px solid var(--line);padding-top:10px}
+/* layer rows that are clipping masks share the "clip" class with video timeline clips: keep them as normal rows */
+.lrow.clip{position:relative;top:auto;bottom:auto;overflow:visible;background:none;box-shadow:none;border-color:transparent;cursor:pointer;touch-action:auto;user-select:auto}
+.lrow.clip:hover{background:var(--panel-2)}
+.lrow.clip.on{background:var(--accent-soft);border-color:var(--accent-line)}
+.lp .lrow.clip{border:0;border-bottom:1px solid var(--line)}
 </style>
 
 <div id="app">
   <header class="topbar">
     <div class="tb-start">
-      <div class="brand" title="الصفحة الرئيسية"><i class="pslogo">فن</i><svg viewBox="0 0 24 24" fill="none"><path d="M4 19 12 4l8 15" stroke="#e7b04a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#d99a2b"/></svg><span>فوتو نقش</span></div>
+      <div class="brand" title="الصفحة الرئيسية"><i class="pslogo">ن</i><svg viewBox="0 0 24 24" fill="none"><path d="M4 19 12 4l8 15" stroke="#e7b04a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#d99a2b"/></svg><span>نقش ستوديو</span></div>
       <button class="btn sm home-btn" id="btnHome" title="الصفحة الرئيسية: ابدأ مشروعاً جديداً أو افتح عملاً سابقاً"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
       <span class="tb-sep"></span>
     </div>
@@ -2101,15 +2118,7 @@ $('#zIn').onclick = () => zoomAt(1.25); $('#zOut').onclick = () => zoomAt(.8); $
 
 /* sample composition so the studio opens in a working state */
 function sampleDesign() {
-  newDocument(1080, 1080, '#ffffff', 'تصميم تجريبي');
-  const bg = S.layers[0]; const x = bg.canvas.getContext('2d'); const g = x.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, '#191433'); g.addColorStop(.55, '#2b1d4f'); g.addColorStop(1, '#0d0a1c'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
-  const glow = x.createRadialGradient(780, 300, 0, 780, 300, 520); glow.addColorStop(0, 'rgba(231,176,74,.38)'); glow.addColorStop(1, 'rgba(231,176,74,0)'); x.fillStyle = glow; x.fillRect(0, 0, 1080, 1080); bg.name = 'الخلفية'; touch(bg);
-  const ring = mkCanvas(1080, 1080), r = ring.getContext('2d'); r.strokeStyle = '#e7b04a'; r.lineWidth = 3; r.beginPath(); r.arc(540, 470, 330, 0, 7); r.stroke(); r.globalAlpha = .4; r.beginPath(); r.arc(540, 470, 365, 0, 7); r.stroke();
-  const fr = drawFrame('corners', 1080, 1080, '#e7b04a', 34);
-  addLayer(newLayerObj('زخرفة', ring)); addLayer(newLayerObj('زوايا', fr));
-  const t1 = newTextLayer('نقش', 540, 450, { font: 'Reem Kufi', size: 230, weight: '700', ...TEXT_PRESETS[0][1] }); addLayer(t1);
-  const t2 = newTextLayer('صمّم · ركّب · أنتج', 540, 720, { font: 'IBM Plex Sans Arabic', size: 58, weight: '500', color: '#efeaff' }); addLayer(t2);
-  requestRender(); resetHistory('تصميم تجريبي');
+  newDocument(1080, 1080, '#ffffff', 'بدون عنوان'); requestRender(); resetHistory('مستند جديد');
 }
 
 async function boot() {
@@ -2209,7 +2218,7 @@ const HOME = {
     const box = (w, h, mx = 46) => { const s = Math.min(mx / w, mx / h); return `<i class="ratio" style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"></i>`; };
     this.el.innerHTML = `
       <aside class="home-nav">
-        <div class="home-brand"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19 12 4l8 15" stroke="#e7b04a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#f3cd7d"/></svg><span>فوتو نقش</span></div>
+        <div class="home-brand"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19 12 4l8 15" stroke="#e7b04a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#f3cd7d"/></svg><span>نقش ستوديو</span></div>
         <button class="hn on">${ICONS.image}<span>الرئيسية</span></button>
         <button class="hn" data-h="guide">${ICONS.eye}<span>دليل الأدوات</span></button>
         <button class="hn" data-h="projects">${ICONS.dup}<span>كل مشاريعي</span></button>
@@ -2227,13 +2236,11 @@ const HOME = {
         <div class="home-pre">${this.DPRE.map(([n, w, h], i) => `<button class="hp" data-d="${i}">${box(w, h)}<b>${n}</b><small>${w}×${h}</small></button>`).join('')}</div>
         <h2>ابدأ مونتاج بمقاس جاهز</h2>
         <div class="home-pre">${this.VPRE.map(([n, a], i) => { const [w, h] = a.split(':').map(Number); return `<button class="hp" data-v="${i}">${box(w, h)}<b>${n}</b><small>${a}</small></button>`; }).join('')}</div>
-        <h2>قوالب ترند: صورك + أغنية = فيديو على الإيقاع <button class="btn sm" data-h="tpls">كل القوالب</button></h2>
-        <div class="home-pre" id="homeTpl"></div>
         <h2>أعمالك الأخيرة ${all.length > 8 ? '<button class="btn sm" data-h="projects">عرض الكل</button>' : ''}</h2>
         <div class="home-recent">${all.slice(0, 8).map(p => `<button class="hr" data-id="${p.id}"><span class="thumb" style="background-image:url('${p.thumb || ''}')"></span><b>${esc(p.name)}</b><small><span class="badge ${p.kind === 'video' ? 'gold' : ''}">${p.kind === 'video' ? 'مونتاج' : 'تصميم'}</span> ${fmt(p.updated)}</small></button>`).join('') || '<div class="note">لا توجد أعمال بعد — ابدأ من الأزرار بالأعلى.</div>'}</div>
         <div class="home-tip">جديد هنا؟ اختر أي أداة وسيظهر لك شرحها وخطواتها تلقائياً، وزر «؟ الشرح» في الأعلى يعرض دليل كل الأدوات.</div>
       </main>`;
-    const ht = $('#homeTpl'); VID.TPL.slice(0, 10).forEach((T, i) => { const b = document.createElement('button'); b.className = 'hp'; b.dataset.t = i; b.style.width = '150px'; const c = document.createElement('canvas'); b.appendChild(c); b.insertAdjacentHTML('beforeend', `<b>${esc(T.n)}</b><small>${T.aspect}</small>`); ht.appendChild(b); requestAnimationFrame(() => { try { const k = VID.tplThumb(T); c.width = k.width; c.height = k.height; c.getContext('2d').drawImage(k, 0, 0); } catch { } }); });
+    const ht = $('#homeTpl'); if (ht) VID.TPL.slice(0, 10).forEach((T, i) => { const b = document.createElement('button'); b.className = 'hp'; b.dataset.t = i; b.style.width = '150px'; const c = document.createElement('canvas'); b.appendChild(c); b.insertAdjacentHTML('beforeend', `<b>${esc(T.n)}</b><small>${T.aspect}</small>`); ht.appendChild(b); requestAnimationFrame(() => { try { const k = VID.tplThumb(T); c.width = k.width; c.height = k.height; c.getContext('2d').drawImage(k, 0, 0); } catch { } }); });
     this.el.hidden = false;
     this.el.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -5122,7 +5129,7 @@ const NAQSH_API = {
 window.NAQSH = NAQSH_API;
 const SAMPLE_PLUGINS = [
   { id: 'polaroid', name: 'إطار بولارويد', code: `NAQSH.addMenuItem('فلتر', '📷 إطار بولارويد', () => { const d = NAQSH.doc(); const L = NAQSH.activeLayer(); const c = NAQSH.mkCanvas(d.w, d.h), x = c.getContext('2d'); const m = Math.round(Math.min(d.w, d.h) * .05); x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, d.w, d.h); x.clearRect(m, m, d.w - m * 2, d.h - m * 5); NAQSH.addLayerFromCanvas('إطار بولارويد', c); });` },
-  { id: 'watermark', name: 'علامة مائية متكررة', code: `NAQSH.addMenuItem('فلتر', '💧 علامة مائية متكررة', () => { const t = prompt('نص العلامة', '© فوتو نقش'); if (!t) return; const d = NAQSH.doc(), c = NAQSH.mkCanvas(d.w, d.h), x = c.getContext('2d'); x.font = '600 ' + Math.round(d.w / 22) + 'px Cairo, sans-serif'; x.fillStyle = 'rgba(255,255,255,.28)'; x.translate(d.w / 2, d.h / 2); x.rotate(-Math.PI / 6); for (let y = -d.h; y < d.h; y += d.w / 6) for (let X = -d.w; X < d.w; X += d.w / 2.5) x.fillText(t, X, y); NAQSH.addLayerFromCanvas('علامة مائية', c); });` },
+  { id: 'watermark', name: 'علامة مائية متكررة', code: `NAQSH.addMenuItem('فلتر', '💧 علامة مائية متكررة', () => { const t = prompt('نص العلامة', '© نقش ستوديو'); if (!t) return; const d = NAQSH.doc(), c = NAQSH.mkCanvas(d.w, d.h), x = c.getContext('2d'); x.font = '600 ' + Math.round(d.w / 22) + 'px Cairo, sans-serif'; x.fillStyle = 'rgba(255,255,255,.28)'; x.translate(d.w / 2, d.h / 2); x.rotate(-Math.PI / 6); for (let y = -d.h; y < d.h; y += d.w / 6) for (let X = -d.w; X < d.w; X += d.w / 2.5) x.fillText(t, X, y); NAQSH.addLayerFromCanvas('علامة مائية', c); });` },
   { id: 'scanlines', name: 'خطوط شاشة قديمة (فلتر)', code: `NAQSH.addFilter('scanlines', 'خطوط شاشة قديمة', [['gap','المسافة',2,12,3],['dark','الغمق %',0,100,35]], (id, p) => { const w = id.width, d = id.data; for (let i = 0; i < d.length; i += 4) { const y = Math.floor(i / 4 / w); if (y % p.gap === 0) { d[i] *= 1 - p.dark / 100; d[i+1] *= 1 - p.dark / 100; d[i+2] *= 1 - p.dark / 100; } } });` },
   { id: 'emojis', name: 'أشكال إضافية', code: `NAQSH.addShape('ابتسامة', 'M50 5 A45 45 0 1 0 50.1 5Z M35 38 A6 6 0 1 0 35.1 38Z M65 38 A6 6 0 1 0 65.1 38Z M28 58 Q50 82 72 58 Q50 72 28 58Z'); NAQSH.addShape('صاروخ', 'M50 4 C70 20 72 50 64 70 H36 C28 50 30 20 50 4Z M36 70 L22 88 L40 78Z M64 70 L78 88 L60 78Z M50 30 A8 8 0 1 0 50.1 30Z'); NAQSH.toast('تمت إضافة أشكال جديدة في لوحة الأشكال');` }
 ];
@@ -5132,13 +5139,13 @@ DLG.plugins = function () {
   this.open('الإضافات (Plugins)', `<div class="note">الإضافات ملفات JavaScript تضيف فلاتر وأوامر وأشكالاً جديدة للموقع. ثبّت فقط إضافات من مصدر تثق به.</div><div id="plL"></div><div class="subhead">إضافات جاهزة</div><div class="chips" id="plS"></div><div class="icon-row"><label class="btn sm">تثبيت إضافة من ملف (.js)<input type="file" id="plF" accept=".js,text/javascript" hidden></label><button class="btn sm" id="plDoc">دليل المطوّر</button></div>`, [btn('إغلاق', () => this.close())], 'narrow');
   SAMPLE_PLUGINS.forEach(sp => { const b = btn('+ ' + sp.name, () => { if (PLUG.list.some(p => p.id === sp.id)) return toast('مثبتة بالفعل'); const p = { ...sp, on: true }; PLUG.list.push(p); PLUG.save(); PLUG.run(p); draw(); toast('تم تثبيت «' + sp.name + '»'); }, 'chip'); $('#plS').appendChild(b); });
   $('#plF').onchange = async e => { const f = e.target.files[0]; if (!f) return; const code = await f.text(); const p = { id: uid(), name: f.name.replace(/\.js$/, ''), code, on: true }; if (PLUG.run(p)) { PLUG.list.push(p); PLUG.save(); draw(); toast('تم تثبيت الإضافة'); } };
-  $('#plDoc').onclick = () => { const doc = `// إضافة فوتو نقش — مثال\n// NAQSH.addFilter(id, name, params, fn(imageData, params))\n// NAQSH.addMenuItem(menu, label, fn)  — menu: 'ملف' | 'تحرير' | 'صورة' | 'طبقة' | 'فلتر' ...\n// NAQSH.addShape(name, svgPathIn100x100)\n// NAQSH.addSwatches(name, ['#hex', ...])\n// NAQSH.activeLayer(), NAQSH.doc(), NAQSH.addLayerFromCanvas(name, canvas, x, y), NAQSH.toast(msg)\n\nNAQSH.addFilter('mono-red', 'أحمر وأسود', [['amt','القوة',0,100,80]], (id, p) => {\n  const d = id.data; for (let i = 0; i < d.length; i += 4) { const l = (d[i]+d[i+1]+d[i+2])/3; d[i] = d[i]*(p.amt/100)+l*(1-p.amt/100); d[i+1] = d[i+2] = l*.3; }\n});\n`; saveFile('مثال-إضافة.js', new Blob([doc], { type: 'text/javascript' })); };
+  $('#plDoc').onclick = () => { const doc = `// إضافة نقش ستوديو — مثال\n// NAQSH.addFilter(id, name, params, fn(imageData, params))\n// NAQSH.addMenuItem(menu, label, fn)  — menu: 'ملف' | 'تحرير' | 'صورة' | 'طبقة' | 'فلتر' ...\n// NAQSH.addShape(name, svgPathIn100x100)\n// NAQSH.addSwatches(name, ['#hex', ...])\n// NAQSH.activeLayer(), NAQSH.doc(), NAQSH.addLayerFromCanvas(name, canvas, x, y), NAQSH.toast(msg)\n\nNAQSH.addFilter('mono-red', 'أحمر وأسود', [['amt','القوة',0,100,80]], (id, p) => {\n  const d = id.data; for (let i = 0; i < d.length; i += 4) { const l = (d[i]+d[i+1]+d[i+2])/3; d[i] = d[i]*(p.amt/100)+l*(1-p.amt/100); d[i+1] = d[i+2] = l*.3; }\n});\n`; saveFile('مثال-إضافة.js', new Blob([doc], { type: 'text/javascript' })); };
   draw();
 };
 setTimeout(() => PLUG.list.filter(p => p.on !== false).forEach(p => PLUG.run(p)), 0);
 
 /* ---------- library sync between devices (export / import file) ---------- */
-PANELS.x_libraries = (orig => function (b) { orig.call(this, b); const row = $('#lbAdd') && $('#lbAdd').parentElement; if (row && !$('#lbExp')) { const e = btn('⬇ تصدير المكتبة', () => saveFile('مكتبة فوتو نقش.naqshlib', new Blob([JSON.stringify({ v: 1, lib: LIB.list, swatches: LS.get('naqsh.swatches'), patterns: PATTERNS, actions: ACTIONS.list })], { type: 'application/json' }))); e.id = 'lbExp'; const im = document.createElement('label'); im.className = 'btn sm'; im.innerHTML = '⬆ استيراد مكتبة<input type="file" accept=".naqshlib,application/json" hidden>'; im.querySelector('input').onchange = async ev => { try { const j = JSON.parse(await ev.target.files[0].text()); (j.lib || []).forEach(x => LIB.list.push(x)); LS.set('naqsh.lib', JSON.stringify(LIB.list)); if (j.swatches) LS.set('naqsh.swatches', j.swatches); (j.patterns || []).forEach(p => PATTERNS.push(p)); LS.set('naqsh.patterns', JSON.stringify(PATTERNS)); (j.actions || []).forEach(a => { if (ACTIONS.list && !ACTIONS.list.some(x => x.name === a.name)) ACTIONS.list.push(a); }); saveActions(); this.refresh(); toast('تم استيراد المكتبة'); } catch { toast('ملف غير صالح'); } }; row.append(e, im); const n = document.createElement('div'); n.className = 'note'; n.textContent = 'للنقل بين الجوال واللابتوب: صدّر المكتبة من جهاز واستوردها في الآخر (تشمل العناصر والعينات والنقوش والإجراءات).'; row.after(n); } })(PANELS.x_libraries);
+PANELS.x_libraries = (orig => function (b) { orig.call(this, b); const row = $('#lbAdd') && $('#lbAdd').parentElement; if (row && !$('#lbExp')) { const e = btn('⬇ تصدير المكتبة', () => saveFile('مكتبة نقش ستوديو.naqshlib', new Blob([JSON.stringify({ v: 1, lib: LIB.list, swatches: LS.get('naqsh.swatches'), patterns: PATTERNS, actions: ACTIONS.list })], { type: 'application/json' }))); e.id = 'lbExp'; const im = document.createElement('label'); im.className = 'btn sm'; im.innerHTML = '⬆ استيراد مكتبة<input type="file" accept=".naqshlib,application/json" hidden>'; im.querySelector('input').onchange = async ev => { try { const j = JSON.parse(await ev.target.files[0].text()); (j.lib || []).forEach(x => LIB.list.push(x)); LS.set('naqsh.lib', JSON.stringify(LIB.list)); if (j.swatches) LS.set('naqsh.swatches', j.swatches); (j.patterns || []).forEach(p => PATTERNS.push(p)); LS.set('naqsh.patterns', JSON.stringify(PATTERNS)); (j.actions || []).forEach(a => { if (ACTIONS.list && !ACTIONS.list.some(x => x.name === a.name)) ACTIONS.list.push(a); }); saveActions(); this.refresh(); toast('تم استيراد المكتبة'); } catch { toast('ملف غير صالح'); } }; row.append(e, im); const n = document.createElement('div'); n.className = 'note'; n.textContent = 'للنقل بين الجوال واللابتوب: صدّر المكتبة من جهاز واستوردها في الآخر (تشمل العناصر والعينات والنقوش والإجراءات).'; row.after(n); } })(PANELS.x_libraries);
 
 /* ---------- full reset ---------- */
 async function resetEverything() {
@@ -6002,7 +6009,7 @@ const VID = (() => {
   async function init() {
     shell(); buildBin();
     let ok = false; if (DB.db) { const all = (await DB.all('projects').catch(() => [])) || []; const last = LS.get('naqsh.lastVideo'); const rec = all.find(p => p.id === last) || all.filter(p => p.kind === 'video').sort((a, b) => b.updated - a.updated)[0]; if (rec) { try { await load(rec); ok = true; } catch { } } }
-    if (!ok) newProject(true);
+    if (!ok) newProject(false);
     new ResizeObserver(() => buildTimeline()).observe($('#vScroll'));
     new ResizeObserver(fitPreview).observe($('#vPrev'));
   }
@@ -6435,7 +6442,7 @@ window.VID = VID;
   function syncAix() {
     const o = S.opts.shape; $$('#aixFill button').forEach(b => b.classList.toggle('on', b.dataset.f === (S.tool === 'gradient' ? 'grad' : o.fill ? 'color' : 'none')));
     $$('#aixDM button').forEach(b => b.classList.toggle('on', b.dataset.m === S.drawMode));
-    const k = $('#aixKeys'); if (k) k.textContent = KEYS.mode === 'ai' ? 'Ai' : 'Ps';
+    const k = $('#aixKeys'); if (k) k.title = 'دليل الاختصارات — النمط الحالي: ' + (KEYS.mode === 'ai' ? 'Illustrator' : 'Photoshop') + ' (F2)';
   }
   UI.buildToolbar = (orig => function () {
     orig.call(UI); const tb = $('#toolbar'); $$('.aix-row', tb).forEach(x => x.remove());
@@ -6445,7 +6452,7 @@ window.VID = VID;
     Object.keys(DM).forEach(k => { const b = document.createElement('button'); b.dataset.m = k; b.innerHTML = DMI[k]; b.title = DM[k] + ' (Shift+D)'; b.setAttribute('aria-label', DM[k]); b.onclick = () => setDrawMode(k); d.appendChild(b); });
     const sw = tb.querySelector('.swatches'); const ex = tb.querySelector('#tb_qmask') ? tb.querySelector('#tb_qmask').parentElement : null;
     if (sw) { sw.after(f); f.after(d); } else { tb.appendChild(f); tb.appendChild(d); }
-    const kb = document.createElement('button'); kb.className = 'tool aix-keys'; kb.id = 'aixKeys'; kb.title = 'نمط الاختصارات ودليلها (F2)'; kb.setAttribute('aria-label', 'دليل الاختصارات'); kb.onclick = () => KEYS.open(); (ex || tb).appendChild(kb);
+    const kb = document.createElement('button'); kb.className = 'tool aix-keys'; kb.id = 'aixKeys'; kb.title = 'نمط الاختصارات ودليلها (F2)'; kb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>'; kb.setAttribute('aria-label', 'دليل الاختصارات'); kb.onclick = () => KEYS.open(); (ex || tb).appendChild(kb);
     syncAix();
   })(UI.buildToolbar);
   setTool = (orig => function (t) { orig(t); syncAix(); })(setTool);
@@ -6458,7 +6465,10 @@ window.VID = VID;
     ['rotatet', 'Rotate', 'التدوير', 'R'], ['reflectt', 'Reflect', 'الانعكاس', 'O'], ['scalet', 'Scale', 'التحجيم', 'S'], ['widtht', 'Width', 'العرض', 'Shift+W'], ['freetf', 'Free Transform', 'التحويل الحر', 'E'],
     ['shapebuilder', 'Shape Builder', 'بناء الأشكال', 'Shift+M'], ['pgrid', 'Perspective Grid', 'شبكة المنظور', 'Shift+P'], ['mesh', 'Mesh', 'الشبكة', 'U'],
     ['gradient', 'Gradient', 'التدرج', 'G'], ['eyedropper', 'Eyedropper', 'القطارة', 'I'], ['blendt', 'Blend', 'المزج', 'W'], ['symspray', 'Symbol Sprayer', 'رش الرموز', 'Shift+S'],
-    ['graph', 'Column Graph', 'الرسم البياني', 'J'], ['artboard', 'Artboard', 'لوحة العمل', 'Shift+O'], ['slice', 'Slice', 'التقطيع', 'Shift+K'], ['hand', 'Hand', 'اليد', 'H'], ['zoom', 'Zoom', 'التكبير', 'Z']
+    ['graph:column', 'Column Graph', 'الرسم البياني', 'J'], ['artboard', 'Artboard', 'لوحة العمل', 'Shift+O'], ['slice', 'Slice', 'التقطيع', 'Shift+K'], ['hand', 'Hand', 'اليد', 'H'], ['zoom', 'Zoom', 'التكبير', 'Z'],
+    ['addanchor', 'Add Anchor Point', 'إضافة نقطة ارتكاز', '+'], ['delanchor', 'Delete Anchor Point', 'حذف نقطة ارتكاز', '-'], ['anchorpt', 'Anchor Point', 'نقطة الارتكاز', 'Shift+C'], ['touchtype', 'Touch Type', 'لمس النص', 'Shift+T'],
+    ['shape:ellipse', 'Ellipse', 'الشكل البيضاوي', 'L'], ['blobbrush', 'Blob Brush', 'فرشاة البقعة', 'Shift+B'], ['shaper', 'Shaper', 'المشكّل', 'Shift+N'], ['scissors', 'Scissors', 'المقص', 'C'], ['warpt', 'Warp', 'الالتواء', 'Shift+R'],
+    ['livepaint', 'Live Paint Bucket', 'دلو الطلاء الحي', 'K'], ['livepaintsel', 'Live Paint Selection', 'تحديد الطلاء الحي', 'Shift+L'], ['perspsel', 'Perspective Selection', 'تحديد المنظور', 'Shift+V'], ['rotview', 'Rotate View', 'تدوير العرض', 'Shift+H']
   ];
   const PS_KEYS = [
     ['move', 'Move', 'التحريك', 'V'], ['select:rect', 'Marquee', 'التحديد المستطيل', 'M'], ['lasso', 'Lasso', 'اللاسو', 'L'], ['wand', 'Magic Wand', 'العصا السحرية', 'W'], ['crop', 'Crop', 'الاقتصاص', 'C'],
@@ -6476,15 +6486,16 @@ window.VID = VID;
   /* key string from a KeyboardEvent, independent of the keyboard language (works with Arabic layout) */
   function keyOf(e) {
     const c = e.code || ''; let b = '';
-    if (/^Key[A-Z]$/.test(c)) b = c.slice(3); else if (c === 'Backslash' || c === 'IntlBackslash') b = '\\'; else if (c === 'Slash') b = '/'; else if (c === 'Backquote') b = '~';
+    if (/^Key[A-Z]$/.test(c)) b = c.slice(3); else if (c === 'Backslash' || c === 'IntlBackslash') b = '\\'; else if (c === 'Slash') b = '/'; else if (c === 'Backquote') b = '~'; else if (c === 'Equal' || c === 'NumpadAdd') return e.shiftKey && c === 'Equal' ? '+' : '+'; else if (c === 'Minus' || c === 'NumpadSubtract') return '-';
     else if (c === 'Comma' && e.shiftKey) return '<'; else if (c === 'Period' && e.shiftKey) return '>';
     else if (['<', '>', '/', '\\'].includes(e.key)) return e.key;
     if (!b) return ''; return (e.shiftKey ? 'Shift+' : '') + b;
   }
   const KEYS = {
-    mode: LS.get('naqsh.keys') === 'ai' ? 'ai' : 'ps',
+    mode: LS.get('naqsh.keys') === 'ps' ? 'ps' : 'ai',
     list() { return this.mode === 'ai' ? AI_KEYS : PS_KEYS; },
-    set(m) { this.mode = m; LS.set('naqsh.keys', m); syncAix(); Object.keys(NEW).forEach(k => { const r = this.list().find(x => x[0] === k); TMETA[k][1] = r ? r[3] : ''; }); if (UI.buildToolbar) { UI.buildToolbar(); } toast(m === 'ai' ? 'اختصارات Illustrator مفعّلة' : 'اختصارات Photoshop مفعّلة'); },
+    syncMeta() { const added = new Set([...Object.keys(NEW), ...(window.AIX_NEW || [])]); const L = this.list(); Object.keys(TMETA).forEach(id => { const r = L.find(x => x[0] === id); if (r) TMETA[id][1] = r[3]; else if (added.has(id)) TMETA[id][1] = ''; }); },
+    set(m) { this.mode = m; LS.set('naqsh.keys', m); syncAix(); this.syncMeta(); if (UI.buildToolbar) { UI.buildToolbar(); } toast(m === 'ai' ? 'اختصارات Illustrator مفعّلة' : 'اختصارات Photoshop مفعّلة'); },
     handle(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return; if ($('#ws-design').hidden) return; if (DLG.isOpen()) return;
       const tg = e.target; if (tg && tg.closest && (tg.closest('input,textarea,select,[contenteditable]') || tg.isContentEditable)) return;
@@ -6499,12 +6510,16 @@ window.VID = VID;
       if (act) return act[4]();
       pickTool(hit[0]);
     },
+    groups(mk) {
+      const L = this.list(), GN = window.AIX_GROUP_NAMES || {}; const rows = id => { const r = L.find(x => x[0] === id); const m = TMETA[id] || [TOOL_NAMES[id] || id, '', id]; return [id, r ? r[1] : '', r ? r[2] : m[0].replace(/^أداة /, ''), r ? r[3] : (m[1] || '—')]; };
+      return TG.filter(g => Array.isArray(g)).map(g => `<h4>${esc(GN[g[0]] || rows(g[0])[2])}</h4><div class="aix-grid">${mk(g.map(rows))}</div>`).join('');
+    },
     open() {
       const mk = rows => rows.map(([id, en, ar, k]) => { const ic = ICONS[(TMETA[id] || [])[2]] || ICONS[id.split(':')[0]] || ICONS.shape || ''; return `<button class="aix-k" data-id="${esc(id)}" title="${esc(ar)}"><span class="ic">${ic}</span><span class="nm"><b>${esc(ar)}</b><small>${esc(en)}</small></span><kbd>${esc(k)}</kbd></button>`; }).join('');
       const body = document.createElement('div'); body.className = 'aix-guide';
-      body.innerHTML = `<div class="aix-head"><div class="aix-logo">${this.mode === 'ai' ? 'Ai' : 'Ps'}</div><div><b>دليل اختصارات الأدوات</b><p>انقر على أي أداة لاختيارها فوراً. الاختصارات تعمل مع لوحة المفاتيح العربية أو الإنجليزية.</p></div></div>
+      body.innerHTML = `<div class="aix-head"><div class="aix-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div><div><b>دليل اختصارات الأدوات</b><p>انقر على أي أداة لاختيارها فوراً. الاختصارات تعمل مع لوحة المفاتيح العربية أو الإنجليزية.</p></div></div>
         <div class="aix-bar"><div class="seg" id="aixSeg"><button data-m="ps" class="${this.mode === 'ps' ? 'on' : ''}">نمط Photoshop</button><button data-m="ai" class="${this.mode === 'ai' ? 'on' : ''}">نمط Illustrator</button></div><input type="search" id="aixQ" placeholder="ابحث عن أداة…" aria-label="بحث عن أداة"></div>
-        <h4>الأدوات</h4><div class="aix-grid" id="aixT">${mk(this.list())}</div>
+        ${this.groups(mk)}
         <h4>الألوان والتعبئة والحدود</h4><div class="aix-grid" id="aixA">${ACTS.map(([id, en, ar, k]) => `<button class="aix-k" data-act="${id}"><span class="ic">${id === 'sd' ? DMI.inside : id === 'gt' ? '<i class="sw" style="background:linear-gradient(90deg,#000,#fff)"></i>' : id === 'sl' ? '<i class="sw none"></i>' : '<i class="sw" style="background:' + rgba(S.fg, 1) + '"></i>'}</span><span class="nm"><b>${esc(ar)}</b><small>${esc(en)}</small></span><kbd>${esc(k)}</kbd></button>`).join('')}</div>
         <p class="aix-note">${this.mode === 'ps' ? 'في نمط Photoshop تبقى الحروف المفردة لأدوات فوتوشوب، والأدوات الجديدة تعمل مع Shift.' : 'في نمط Illustrator تعمل كل اختصارات الصورة كما في Adobe Illustrator.'} اضغط F2 لفتح هذا الدليل، و F1 لبقية الاختصارات.</p>`;
       DLG.open('اختصارات الأدوات', body, [btn('كل اختصارات البرنامج (F1)', () => DLG.shortcuts()), btn('إغلاق', () => DLG.close(), 'btn primary')], 'wide');
@@ -6515,7 +6530,7 @@ window.VID = VID;
     }
   };
   window.KEYS = KEYS;
-  Object.keys(NEW).forEach(k => { const r = KEYS.list().find(x => x[0] === k); TMETA[k][1] = r ? r[3] : ''; });
+  KEYS.syncMeta();
   window.addEventListener('keydown', e => KEYS.handle(e), true);
 
   /* ---------- menus ---------- */
@@ -6529,6 +6544,458 @@ window.VID = VID;
 
   /* topbar button */
   const g = $('#btnGuide'); if (g) { const b = document.createElement('button'); b.className = 'btn sm icon'; b.id = 'btnKeys'; b.title = 'دليل اختصارات الأدوات (F2)'; b.setAttribute('aria-label', 'دليل اختصارات الأدوات'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>'; b.onclick = () => KEYS.open(); g.after(b); }
+})();
+
+
+/* =====================================================================
+   شريط أدوات Illustrator الكامل: كل مجموعة تفتح بقية أدواتها
+   ===================================================================== */
+(() => {
+  const ic = I;
+  Object.assign(ICONS, {
+    groupsel: ic('<path d="M5 3v14l4-4 3 7 2-1-3-7h6Z"/><path d="M17 3h4v4" /><path d="M21 3l-4 4"/>'),
+    addanchor: ic('<path d="M12 3 7 13l5 8 5-8Z"/><path d="M18 4v6M15 7h6"/>'),
+    delanchor: ic('<path d="M12 3 7 13l5 8 5-8Z"/><path d="M15 7h6"/>'),
+    anchorpt: ic('<path d="M4 20 12 4l8 16"/><rect x="10" y="2" width="4" height="4" fill="currentColor"/>'),
+    areatype: ic('<rect x="3" y="3" width="18" height="18" stroke-dasharray="2 2"/><path d="M8 8h8M12 8v9"/>'),
+    typepath: ic('<path d="M3 18c5-10 13-10 18 0"/><path d="M9 6h6M12 6v7"/>'),
+    vareatype: ic('<rect x="3" y="3" width="18" height="18" stroke-dasharray="2 2"/><path d="M8 7h8M12 7v4M8 13h8M12 13v4"/>'),
+    vtypepath: ic('<path d="M5 3c10 5 10 13 0 18"/><path d="M13 8h6M16 8v8"/>'),
+    touchtype: ic('<path d="M5 5h10M10 5v14"/><rect x="13" y="11" width="8" height="8" stroke-dasharray="2 2" transform="rotate(12 17 15)"/>'),
+    arct: ic('<path d="M4 20C4 11 11 4 20 4"/>'),
+    spiralt: ic('<path d="M12 12a1.5 1.5 0 1 1 1.5 1.5 3.5 3.5 0 1 1-4-4 5.5 5.5 0 1 1-5 6.5"/>'),
+    rectgrid: ic('<rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'),
+    polargrid: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v18M3 12h18"/>'),
+    sRect: ic('<rect x="4" y="6" width="16" height="12"/>'), sRound: ic('<rect x="4" y="6" width="16" height="12" rx="4"/>'), sEllipse: ic('<ellipse cx="12" cy="12" rx="8" ry="6"/>'),
+    sPoly: ic('<path d="m12 3 8 6-3 10H7L4 9Z"/>'), sStar: ic('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>'),
+    flare: ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>'),
+    blobbrush: ic('<path d="M4 18c2-6 6-2 8-7s5-6 8-5"/><path d="M4 18c1 2 4 2 5 0" stroke-width="3"/>'),
+    shaper: ic('<path d="M4 16c1-6 4-11 9-11s7 5 5 9-7 6-11 4"/><path d="M15 15l5 5"/>'),
+    smootht: ic('<path d="M3 15c3-5 5 2 8-2s5-3 10-3"/><path d="M13 20l7-7"/>'),
+    patheraser: ic('<path d="M3 17c4-8 10-8 18-4" stroke-dasharray="3 2"/><rect x="11" y="4" width="6" height="9" rx="1" transform="rotate(30 14 8)"/>'),
+    joint: ic('<path d="M3 18c3-6 5-6 9-6M21 18c-3-6-5-6-9-6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>'),
+    scissors: ic('<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>'),
+    knife: ic('<path d="M3 21 17 7l3 3L8 21Z"/><path d="M17 7l2-4 2 2-1 4"/>'),
+    reshape: ic('<path d="M3 17c5 0 6-10 11-10s5 4 7 4"/><rect x="12" y="5" width="4" height="4" fill="currentColor"/><path d="M14 13v7M11 17l3 3 3-3"/>'),
+    warpt: ic('<path d="M4 12c4-6 6 6 10 0s4-4 6-2"/><circle cx="18" cy="8" r="3"/>'),
+    twirl: ic('<path d="M12 12c0-2 2-3 3.5-1.5S16 15 12 15s-6-3-5-6 6-5 9-2"/>'),
+    pucker: ic('<path d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/><circle cx="12" cy="12" r="2"/>'),
+    bloat: ic('<circle cx="12" cy="12" r="8"/><path d="M12 9v6M9 12h6"/>'),
+    scallop: ic('<path d="M12 4c2 3-2 4 0 8M20 12c-3 2-4-2-8 0M12 20c-2-3 2-4 0-8M4 12c3-2 4 2 8 0"/>'),
+    crystallize: ic('<path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/>'),
+    wrinkle: ic('<path d="M3 8l3 3 3-4 3 5 3-4 3 4 3-3M3 16l3 2 3-3 3 4 3-3 3 3 3-2"/>'),
+    puppet: ic('<circle cx="12" cy="5" r="2"/><path d="M12 7v7M7 10h10M12 14l-4 6M12 14l4 6"/><circle cx="7" cy="10" r="1.2" fill="currentColor"/><circle cx="17" cy="10" r="1.2" fill="currentColor"/>'),
+    livepaint: ic('<path d="M5 11 12 4l7 7-7 7Z"/><path d="M19 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4Z" fill="currentColor"/>'),
+    livepaintsel: ic('<path d="M5 3v15l4-4 3 7 2-1-3-7h6Z"/><path d="M16 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4Z" fill="currentColor"/>'),
+    perspsel: ic('<path d="M2 20 12 8l10 12"/><path d="M11 12v9l3-3 2 4 1.5-.8-2-4h4Z"/>'),
+    symshift: ic('<circle cx="8" cy="12" r="3"/><path d="M14 12h7M18 9l3 3-3 3"/>'),
+    symscrunch: ic('<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M9 9l2 2M15 9l-2 2M9 15l2-2M15 15l-2-2"/>'),
+    symsize: ic('<circle cx="8" cy="15" r="2.5"/><circle cx="16" cy="10" r="5"/>'),
+    symspin: ic('<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/><path d="m12 9 1 2 2 .3-1.5 1.4.4 2.2-1.9-1.1-1.9 1.1.4-2.2L9 11.3l2-.3Z"/>'),
+    symstain: ic('<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>'),
+    symscreen: ic('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5" stroke-dasharray="2 2"/>'),
+    symstyle: ic('<rect x="4" y="4" width="11" height="11" rx="2"/><rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".3"/>'),
+    gCol: ICONS.graph, gSCol: ic('<path d="M3 3v18h18"/><rect x="6" y="10" width="4" height="8"/><path d="M6 14h4"/><rect x="13" y="6" width="4" height="12"/><path d="M13 11h4"/>'),
+    gBar: ic('<path d="M3 3v18h18"/><rect x="3" y="6" width="12" height="3"/><rect x="3" y="11" width="16" height="3"/><rect x="3" y="16" width="8" height="3"/>'),
+    gSBar: ic('<path d="M3 3v18h18"/><rect x="3" y="7" width="15" height="4"/><path d="M10 7v4"/><rect x="3" y="14" width="11" height="4"/><path d="M8 14v4"/>'),
+    gLine: ic('<path d="M3 3v18h18"/><path d="m6 15 4-5 4 3 5-7"/>'), gArea: ic('<path d="M3 3v18h18"/><path d="M4 20v-5l5-5 4 3 7-7v14Z" fill="currentColor" fill-opacity=".25"/>'),
+    gScat: ic('<path d="M3 3v18h18"/><circle cx="8" cy="14" r="1.3" fill="currentColor"/><circle cx="12" cy="9" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="6" r="1.3" fill="currentColor"/>'),
+    gPie: ic('<path d="M12 3a9 9 0 1 0 9 9h-9Z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15Z"/>'),
+    gRadar: ic('<path d="m12 3 9 6.5-3.4 10.5H6.4L3 9.5Z"/><path d="m12 7 4 4-2 5-5-1-1-5Z" fill="currentColor" fill-opacity=".25"/>'),
+    printtile: ic('<rect x="3" y="3" width="8" height="10" stroke-dasharray="2 1.5"/><rect x="13" y="3" width="8" height="10" stroke-dasharray="2 1.5"/><rect x="3" y="15" width="18" height="6"/>')
+  });
+
+  /* ---------- meta: [name, key, icon] ---------- */
+  const NEW2 = {
+    groupsel: ['أداة تحديد المجموعة', '', 'groupsel'], addanchor: ['أداة إضافة نقطة ارتكاز', '+', 'addanchor'], delanchor: ['أداة حذف نقطة ارتكاز', '-', 'delanchor'], anchorpt: ['أداة نقطة الارتكاز', 'Shift+C', 'anchorpt'],
+    areatype: ['أداة نص المساحة', '', 'areatype'], typepath: ['أداة النص على مسار', '', 'typepath'], vareatype: ['أداة نص المساحة العمودي', '', 'vareatype'], vtypepath: ['أداة النص العمودي على مسار', '', 'vtypepath'], touchtype: ['أداة لمس النص', 'Shift+T', 'touchtype'],
+    arct: ['أداة القوس', '', 'arct'], spiralt: ['أداة الحلزون', '', 'spiralt'], rectgrid: ['أداة الشبكة المستطيلة', '', 'rectgrid'], polargrid: ['أداة الشبكة القطبية', '', 'polargrid'],
+    'shape:rect': ['أداة المستطيل', 'M', 'sRect'], 'shape:round': ['أداة المستطيل المستدير', '', 'sRound'], 'shape:ellipse': ['أداة الشكل البيضاوي', 'L', 'sEllipse'], 'shape:polygon': ['أداة المضلع', '', 'sPoly'], 'shape:star': ['أداة النجمة', '', 'sStar'], flare: ['أداة التوهج', '', 'flare'],
+    blobbrush: ['أداة فرشاة البقعة', 'Shift+B', 'blobbrush'], shaper: ['أداة المشكّل', 'Shift+N', 'shaper'], smootht: ['أداة التنعيم', '', 'smootht'], patheraser: ['أداة ممحاة المسار', '', 'patheraser'], joint: ['أداة الوصل', '', 'joint'],
+    scissors: ['أداة المقص', 'C', 'scissors'], knife: ['أداة السكين', '', 'knife'], reshape: ['أداة إعادة التشكيل', '', 'reshape'],
+    warpt: ['أداة الالتواء', 'Shift+R', 'warpt'], twirl: ['أداة الدوامة', '', 'twirl'], pucker: ['أداة التجعيد للداخل', '', 'pucker'], bloat: ['أداة النفخ', '', 'bloat'], scallop: ['أداة التموج', '', 'scallop'], crystallize: ['أداة البلورة', '', 'crystallize'], wrinkle: ['أداة التغضين', '', 'wrinkle'],
+    puppet: ['أداة تشويه الدمية', '', 'puppet'], livepaint: ['أداة دلو الطلاء الحي', 'K', 'livepaint'], livepaintsel: ['أداة تحديد الطلاء الحي', 'Shift+L', 'livepaintsel'], perspsel: ['أداة تحديد المنظور', 'Shift+V', 'perspsel'],
+    symshift: ['أداة إزاحة الرموز', '', 'symshift'], symscrunch: ['أداة تجميع الرموز', '', 'symscrunch'], symsize: ['أداة تحجيم الرموز', '', 'symsize'], symspin: ['أداة تدوير الرموز', '', 'symspin'],
+    symstain: ['أداة تلوين الرموز', '', 'symstain'], symscreen: ['أداة شفافية الرموز', '', 'symscreen'], symstyle: ['أداة تنسيق الرموز', '', 'symstyle'],
+    'graph:column': ['أداة الرسم بالأعمدة', 'J', 'gCol'], 'graph:stackcol': ['أداة الأعمدة المكدسة', '', 'gSCol'], 'graph:bar': ['أداة الأشرطة', '', 'gBar'], 'graph:stackbar': ['أداة الأشرطة المكدسة', '', 'gSBar'],
+    'graph:line': ['أداة الرسم الخطي', '', 'gLine'], 'graph:area': ['أداة الرسم المساحي', '', 'gArea'], 'graph:scatter': ['أداة الرسم المبعثر', '', 'gScat'], 'graph:pie': ['أداة الرسم الدائري', '', 'gPie'], 'graph:radar': ['أداة الرسم الراداري', '', 'gRadar'],
+    printtile: ['أداة تجانب الطباعة', '', 'printtile']
+  };
+  Object.assign(TMETA, NEW2);
+  TMETA.move = ['أداة التحديد', 'V', 'move']; TMETA.dirsel = ['أداة التحديد المباشر', 'A', 'dirsel'];
+  Object.keys(NEW2).forEach(k => { const b = k.split(':')[0]; if (!TOOL_NAMES[b]) TOOL_NAMES[b] = NEW2[k][0].replace(/^أداة /, ''); });
+
+  /* ---------- the two toolbars ---------- */
+  const PS_TG = TG.map(g => Array.isArray(g) ? g.slice() : g);
+  const AI_TG = [
+    ['move'], ['dirsel', 'groupsel'], ['wand'], ['lasso'], '-',
+    ['pen', 'addanchor', 'delanchor', 'anchorpt'], ['curvpen'], ['text', 'areatype', 'typepath', 'vtext', 'vareatype', 'vtypepath', 'touchtype'],
+    ['aline', 'arct', 'spiralt', 'rectgrid', 'polargrid'], ['shape:rect', 'shape:round', 'shape:ellipse', 'shape:polygon', 'shape:star', 'flare'],
+    ['brush', 'blobbrush'], ['shaper', 'pencil', 'smootht', 'patheraser', 'joint'], ['eraser', 'scissors', 'knife'], '-',
+    ['rotatet', 'reflectt'], ['scalet', 'sheart', 'reshape'], ['widtht', 'warpt', 'twirl', 'pucker', 'bloat', 'scallop', 'crystallize', 'wrinkle'], ['freetf', 'puppet'],
+    ['shapebuilder', 'livepaint', 'livepaintsel'], ['pgrid', 'perspsel'], '-',
+    ['mesh'], ['gradient'], ['eyedropper', 'ruler'], ['blendt'],
+    ['symspray', 'symshift', 'symscrunch', 'symsize', 'symspin', 'symstain', 'symscreen', 'symstyle'],
+    ['graph:column', 'graph:stackcol', 'graph:bar', 'graph:stackbar', 'graph:line', 'graph:area', 'graph:scatter', 'graph:pie', 'graph:radar'], '-',
+    ['artboard'], ['slice', 'slicesel'], ['hand', 'rotview', 'printtile'], ['zoom']
+  ];
+  const GROUP_NAMES = { pen: 'أدوات القلم', text: 'أدوات النص', aline: 'أدوات الخطوط', 'shape:rect': 'أدوات الأشكال', shaper: 'أدوات الرصاص', eraser: 'أدوات المسح والقص', rotatet: 'التدوير والانعكاس', scalet: 'التحجيم', widtht: 'أدوات التشويه', freetf: 'التحويل', shapebuilder: 'بناء الأشكال', pgrid: 'المنظور', symspray: 'أدوات الرموز', 'graph:column': 'الرسوم البيانية', hand: 'أدوات العرض', dirsel: 'التحديد', brush: 'الفرش', eyedropper: 'القطارة والقياس', slice: 'التقطيع' };
+  window.AIX_NEW = Object.keys(NEW2); window.AIX_GROUP_NAMES = GROUP_NAMES; KEYS.syncMeta();
+  function useToolset(mode) { const src = mode === 'ai' ? AI_TG : PS_TG; TG.length = 0; src.forEach(g => TG.push(Array.isArray(g) ? g.slice() : g)); TGCUR.length = 0; TG.forEach(g => TGCUR.push(Array.isArray(g) ? g[0] : null)); }
+  UI.buildToolbar = (orig => function () { closeFlyout(); useToolset(KEYS.mode); orig.call(UI); const tb = $('#toolbar'); tb.dataset.set = KEYS.mode; })(UI.buildToolbar);
+
+  /* current tool id inside groups */
+  curToolId = (orig => function () {
+    if (KEYS.mode === 'ai') { if (S.tool === 'shape' && ['rect', 'round', 'ellipse', 'polygon', 'star'].includes(S.opts.shape.kind)) return 'shape:' + S.opts.shape.kind; if (S.tool === 'graph') return 'graph:' + (S.opts.graph.kind === 'donut' ? 'pie' : S.opts.graph.kind); }
+    return orig();
+  })(curToolId);
+
+  /* click a group = choose + open its full list (like the app's flyouts) */
+  openFlyout = (orig => function (gi, btnEl) {
+    orig(gi, btnEl); const f = $('.tflyout'); if (!f) return; const g = TG[gi]; const nm = GROUP_NAMES[g[0]];
+    if (nm) { const h = document.createElement('div'); h.className = 'tf-head'; h.textContent = nm; f.prepend(h); }
+    const r = btnEl.getBoundingClientRect(); f.style.top = Math.max(8, Math.min(r.top - 28, window.innerHeight - f.offsetHeight - 8)) + 'px';
+  })(openFlyout);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#toolbar .tool.grp[data-g]'); if (!b) return;
+    const gi = +b.dataset.g; if (!Array.isArray(TG[gi]) || TG[gi].length < 2) return;
+    const open = $('.tflyout'); if (open && open._gi === gi) { closeFlyout(); return; }
+    setTimeout(() => { openFlyout(gi, b); const f = $('.tflyout'); if (f) f._gi = gi; }, 0);
+  });
+
+  /* ---------- picking special ids ---------- */
+  pickTool = (orig => function (id) {
+    if (id === 'puppet') { if (typeof WARP !== 'undefined') WARP.start('puppet'); return; }
+    if (id.startsWith('shape:')) { S.opts.shape.kind = id.slice(6); return orig('shape'); }
+    if (id.startsWith('graph:')) { S.opts.graph.kind = id.slice(6); setTool('graph'); return; }
+    if (id === 'ruler' || id === 'rotview') return setTool(id);
+    return orig(id);
+  })(pickTool);
+
+  /* ---------- options ---------- */
+  Object.assign(S.opts, {
+    groupsel: {}, addanchor: {}, delanchor: {}, anchorpt: {}, areatype: { size: 48 }, typepath: { size: 48 }, vareatype: { size: 48 }, vtypepath: { size: 48 }, touchtype: {},
+    arct: { w: 6, closed: false, convex: true }, spiralt: { w: 5, turns: 4 }, rectgrid: { w: 3, rows: 5, cols: 5, frame: true }, polargrid: { w: 3, rings: 5, spokes: 8 },
+    flare: { rays: 18, rings: 3, glow: .9 }, blobbrush: { size: 30 }, shaper: { w: 6 }, smootht: { size: 40, strength: 2 }, patheraser: { size: 16 }, joint: { w: 6 },
+    scissors: {}, knife: {}, reshape: { size: 80, strength: .6 },
+    warpt: { size: 120, strength: .6 }, twirl: { size: 120, strength: .6 }, pucker: { size: 120, strength: .6 }, bloat: { size: 120, strength: .6 }, scallop: { size: 120, strength: .6 }, crystallize: { size: 120, strength: .6 }, wrinkle: { size: 120, strength: .6 },
+    livepaint: { tol: 30 }, livepaintsel: { tol: 30 }, perspsel: {}, printtile: { page: 'a4', land: false, on: true },
+    symshift: { size: 120, strength: .6 }, symscrunch: { size: 120, strength: .6 }, symsize: { size: 120, strength: .6 }, symspin: { size: 120, strength: .6 }, symstain: { size: 120, strength: .6 }, symscreen: { size: 120, strength: .6 }, symstyle: { size: 120, strength: .6, style: 'shadow' }
+  });
+
+  /* ---------- helpers ---------- */
+  const fg = () => rgba(S.fg, 1);
+  function docLayer(name) { const L = newLayerObj(name, mkCanvas(S.doc.w, S.doc.h)); addLayer(L); return L; }
+  function layerAt(p) { for (let i = S.layers.length - 1; i >= 0; i--) { const L = S.layers[i]; if (!L.visible || L.type === 'adj' || !L.canvas || L.clip) continue; const lx = Math.floor(p.x - L.x), ly = Math.floor(p.y - L.y); if (lx < 0 || ly < 0 || lx >= L.canvas.width || ly >= L.canvas.height) continue; if (L.canvas.getContext('2d').getImageData(lx, ly, 1, 1).data[3] > 10) return L; } return null; }
+  function askText(title, def, cb) { DLG.open(title, `<div class="aix-form"><label class="prop">النص<textarea id="axT" rows="4" dir="auto">${esc(def)}</textarea></label></div>`, [btn('موافق', () => { const v = $('#axT').value; DLG.close(); if (v.trim()) cb(v); }, 'btn primary'), btn('إلغاء', () => DLG.close())], 'narrow'); setTimeout(() => { const t = $('#axT'); t && t.select(); }, 30); }
+  const fontOf = s => `${S.opts.text.weight || 700} ${s}px "${S.opts.text.font || 'Cairo'}",sans-serif`;
+  const dragRect = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y) });
+  const brushRing = (x, z, size) => { if (!HOVER.in) return; const q = { x: (HOVER.sx - S.panX) / S.zoom, y: (HOVER.sy - S.panY) / S.zoom }, r = size / 2; x.lineWidth = 1 / z; x.strokeStyle = 'rgba(0,0,0,.7)'; x.beginPath(); x.arc(q.x, q.y, r, 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(q.x, q.y, Math.max(1, r - 1 / z), 0, 7); x.stroke(); };
+  /* rect-drag tools share this: draw(ctx, rect, e) */
+  function rectTool(name, draw, extra = {}) {
+    return Object.assign({
+      down(p, e) { this.a = p; this.b = p; this.e = e; }, move(p, e) { let q = p; if (e.shiftKey) { const s = Math.max(Math.abs(p.x - this.a.x), Math.abs(p.y - this.a.y)); q = { x: this.a.x + Math.sign(p.x - this.a.x || 1) * s, y: this.a.y + Math.sign(p.y - this.a.y || 1) * s }; } this.b = q; this.e = e; requestRender(false); },
+      up() { const a = this.a, b = this.b; this.a = null; if (!a) return; const r = dragRect(a, b); if (r.w < 4 && r.h < 4) { requestRender(false); return; } const L = docLayer(name); draw(L.canvas.getContext('2d'), r, this.e); touch(L); requestRender(); commit(name); },
+      overlay(x) { if (this.a) { x.save(); x.globalAlpha = .85; draw(x, dragRect(this.a, this.b), this.e); x.restore(); } }
+    }, extra);
+  }
+  /* freehand tools share this: done(points) */
+  function freeTool(done, extra = {}) {
+    return Object.assign({
+      down(p) { this.pts = [p]; }, move(p) { const l = this.pts[this.pts.length - 1]; if (Math.hypot(p.x - l.x, p.y - l.y) > 2 / S.zoom) { this.pts.push(p); requestRender(false); } },
+      up() { const pts = this.pts; this.pts = null; requestRender(false); if (pts && pts.length > 2) done(pts); },
+      overlay(x, z) { if (!this.pts) return; x.strokeStyle = ACC(); x.lineWidth = 2 / z; x.beginPath(); this.pts.forEach((q, i) => i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y)); x.stroke(); }
+    }, extra);
+  }
+  const strokeStyle = (x, w) => { x.strokeStyle = fg(); x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; };
+
+  /* ---------- selection ---------- */
+  XT.groupsel = {
+    down(p) { const L = layerAt(p); if (!L) { D.mode = null; return; } S.active = L.id; PANELS.refresh && PANELS.refresh(); if (L.locked || L.lockPos) { D.mode = null; return toast('الطبقة مقفلة'); } this.L = L; this.p0 = p; this.o = { x: L.x, y: L.y, ax: L.text && L.text.ax, ay: L.text && L.text.ay }; requestRender(false); },
+    move(p) { const L = this.L; if (!L) return; const dx = p.x - this.p0.x, dy = p.y - this.p0.y; L.x = this.o.x + dx; L.y = this.o.y + dy; if (L.text) { L.text.ax = this.o.ax + dx; L.text.ay = this.o.ay + dy; } requestRender(); },
+    up(p) { if (this.L && (this.L.x !== this.o.x || this.L.y !== this.o.y)) commit('تحريك'); this.L = null; },
+    overlay(x, z) { const L = activeLayer(); if (!L || !L.canvas) return; const b = contentBounds(L.canvas); if (b) { x.strokeStyle = ACC(); x.lineWidth = 1 / z; x.strokeRect(L.x + b.x, L.y + b.y, b.w, b.h); } }
+  };
+
+  /* ---------- anchor points (work on the pen path) ---------- */
+  const penOverlay = (x, z) => XT.pen.overlay(x, z);
+  XT.addanchor = {
+    down(p) {
+      const P = PEN.pts; if (P.length < 2) { toast('ارسم مساراً بالقلم أولاً'); return; }
+      let best = -1, bd = 1e9; const n = PEN.closed ? P.length : P.length - 1;
+      for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % P.length]; for (let t = 0; t <= 1; t += .05) { const q = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = i; } } }
+      if (bd > 30 / S.zoom) return toast('انقر على المسار نفسه');
+      P.splice(best + 1, 0, { x: p.x, y: p.y, hx: 0, hy: 0 }); requestRender(false); toast('تمت إضافة نقطة');
+    }, overlay: penOverlay
+  };
+  XT.delanchor = { down(p) { const P = PEN.pts, i = P.findIndex(q => Math.hypot(q.x - p.x, q.y - p.y) < 10 / S.zoom); if (i < 0) return toast('انقر على نقطة ارتكاز'); P.splice(i, 1); if (P.length < 3) PEN.closed = false; requestRender(false); }, overlay: penOverlay };
+  XT.anchorpt = {
+    down(p) { const P = PEN.pts, i = P.findIndex(q => Math.hypot(q.x - p.x, q.y - p.y) < 10 / S.zoom); if (i < 0) { D.mode = null; return toast('انقر على نقطة ارتكاز (اسحب لعمل منحنى)'); } this.q = P[i]; this.moved = false; },
+    move(p) { const q = this.q; if (!q) return; q.hx = p.x - q.x; q.hy = p.y - q.y; this.moved = true; requestRender(false); },
+    up() { const q = this.q; if (q && !this.moved) { q.hx = q.hy = 0; } this.q = null; requestRender(false); }, overlay: penOverlay
+  };
+
+  /* ---------- type tools ---------- */
+  function wrapText(txt, font, maxW) { const c = temp('wrapm', 4, 4).getContext('2d'); c.font = font; const out = []; txt.split('\n').forEach(par => { let line = ''; par.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out.join('\n'); }
+  XT.areatype = rectTool('', () => { }, {
+    up() { const a = this.a, b = this.b; this.a = null; requestRender(false); if (!a) return; const r = dragRect(a, b); if (r.w < 20) return toast('اسحب مستطيلاً لمساحة النص');
+      askText('نص المساحة', 'اكتب نصك هنا وسيلتف تلقائياً داخل المساحة التي رسمتها', v => { const s = S.opts.areatype.size, val = wrapText(v, fontOf(s), r.w); const L = newTextLayer(val, r.x + r.w / 2, r.y + r.h / 2, { size: s, color: rgbToHex(S.fg) }); addLayer(L); requestRender(); commit('نص مساحة'); }); },
+    overlay(x, z) { if (this.a) { const r = dragRect(this.a, this.b); x.strokeStyle = ACC(); x.lineWidth = 1 / z; x.setLineDash([4 / z, 3 / z]); x.strokeRect(r.x, r.y, r.w, r.h); x.setLineDash([]); } }
+  });
+  XT.vareatype = Object.assign({}, XT.areatype, {
+    up() { const a = this.a, b = this.b; this.a = null; requestRender(false); if (!a) return; const r = dragRect(a, b); if (r.h < 20) return toast('اسحب مستطيلاً لمساحة النص');
+      askText('نص المساحة العمودي', 'نص عمودي داخل مساحة', v => { const s = S.opts.vareatype.size, L = docLayer('نص عمودي'), x = L.canvas.getContext('2d'); x.font = fontOf(s); x.fillStyle = fg(); x.textAlign = 'center'; x.textBaseline = 'top'; const per = Math.max(1, Math.floor(r.h / (s * 1.15))); [...v.replace(/\s+/g, ' ')].forEach((ch, i) => { const col = Math.floor(i / per), row = i % per; x.fillText(ch, r.x + r.w - s * .6 - col * s * 1.2, r.y + row * s * 1.15); }); touch(L); requestRender(); commit('نص عمودي'); }); }
+  });
+  function textOnPath(pts, txt, size, upright) {
+    const L = docLayer('نص على مسار'), x = L.canvas.getContext('2d'); x.font = fontOf(size); x.fillStyle = fg(); x.textAlign = 'center'; x.textBaseline = upright ? 'middle' : 'alphabetic';
+    const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); seg.push(d); tot += d; }
+    const at = s => { let i = 0; while (i < seg.length - 1 && s > seg[i]) { s -= seg[i]; i++; } const a = pts[i], b = pts[i + 1], t = seg[i] ? Math.min(1, s / seg[i]) : 0; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, an: Math.atan2(b.y - a.y, b.x - a.x) }; };
+    const chars = upright ? [...txt] : [txt]; let s = 0;
+    if (upright) chars.forEach(ch => { if (s > tot) return; const q = at(s); x.fillText(ch, q.x, q.y); s += size * 1.1; });
+    else { const c = [...txt]; c.forEach(ch => { const w = x.measureText(ch).width; if (s + w / 2 > tot) return; const q = at(s + w / 2); x.save(); x.translate(q.x, q.y); x.rotate(q.an); x.fillText(ch, 0, 0); x.restore(); s += w + size * .04; }); }
+    touch(L); requestRender(); commit('نص على مسار');
+  }
+  XT.typepath = freeTool(pts => askText('النص على المسار', 'نص يمشي على المسار', v => textOnPath(pts, v, S.opts.typepath.size, false)));
+  XT.vtypepath = freeTool(pts => askText('النص العمودي على المسار', 'نقش', v => textOnPath(pts, v, S.opts.vtypepath.size, true)));
+  XT.touchtype = {
+    down(p) {
+      const L = layerAt(p); if (!L || L.type !== 'text') return toast('انقر على طبقة نص لتفكيك حروفها');
+      const t = L.text, chars = [...t.value].filter(c => c.trim()); if (chars.length > 60) return toast('النص طويل جداً');
+      const c = temp('tt', 4, 4).getContext('2d'); c.font = `${t.weight} ${t.size}px "${t.font}"`; const total = c.measureText(t.value).width; let xx = t.ax - total / 2;
+      const rtl = /[؀-ۿ]/.test(t.value); const seq = rtl ? [...t.value].reverse() : [...t.value];
+      seq.forEach(ch => { const w = c.measureText(ch).width; if (ch.trim()) { const N = newTextLayer(ch, xx + w / 2, t.ay, { ...t, value: ch }); addLayer(N); } xx += w; });
+      S.layers.splice(S.layers.indexOf(L), 1); requestRender(); commit('لمس النص'); toast('كل حرف صار طبقة مستقلة — حرّكه أو دوّره بأداة التحديد');
+    }
+  };
+
+  /* ---------- line group ---------- */
+  XT.arct = rectTool('قوس', (x, r, e) => { const o = S.opts.arct; strokeStyle(x, o.w); x.beginPath(); if (o.convex) { x.moveTo(r.x, r.y + r.h); x.quadraticCurveTo(r.x, r.y, r.x + r.w, r.y); } else { x.moveTo(r.x, r.y + r.h); x.quadraticCurveTo(r.x + r.w, r.y + r.h, r.x + r.w, r.y); } if (o.closed) { x.lineTo(r.x, r.y + r.h); x.fillStyle = fg(); x.globalAlpha *= .9; x.fill(); } else x.stroke(); });
+  XT.spiralt = rectTool('حلزون', (x, r) => { const o = S.opts.spiralt, cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = Math.min(r.w, r.h) / 2, N = o.turns * 60; strokeStyle(x, o.w); x.beginPath(); for (let i = 0; i <= N; i++) { const t = i / N, a = t * o.turns * Math.PI * 2, rr = R * t; const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); });
+  XT.rectgrid = rectTool('شبكة مستطيلة', (x, r) => { const o = S.opts.rectgrid; strokeStyle(x, o.w); x.lineCap = 'butt'; x.beginPath(); for (let i = 1; i < o.cols; i++) { const xx = r.x + r.w * i / o.cols; x.moveTo(xx, r.y); x.lineTo(xx, r.y + r.h); } for (let j = 1; j < o.rows; j++) { const yy = r.y + r.h * j / o.rows; x.moveTo(r.x, yy); x.lineTo(r.x + r.w, yy); } if (o.frame) x.rect(r.x, r.y, r.w, r.h); x.stroke(); });
+  XT.polargrid = rectTool('شبكة قطبية', (x, r) => { const o = S.opts.polargrid, cx = r.x + r.w / 2, cy = r.y + r.h / 2; strokeStyle(x, o.w); x.beginPath(); for (let i = 1; i <= o.rings; i++) { x.moveTo(cx + r.w / 2 * i / o.rings, cy); x.ellipse(cx, cy, r.w / 2 * i / o.rings, r.h / 2 * i / o.rings, 0, 0, Math.PI * 2); } for (let k = 0; k < o.spokes; k++) { const a = k * Math.PI * 2 / o.spokes; x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * r.w / 2, cy + Math.sin(a) * r.h / 2); } x.stroke(); });
+  XT.flare = rectTool('توهج', (x, r) => {
+    const o = S.opts.flare, cx = r.x, cy = r.y, R = Math.max(10, Math.hypot(r.w, r.h) / 2), c = S.fg;
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * .55); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, rgba(c, o.glow)); g.addColorStop(1, rgba(c, 0)); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * .55, 0, 7); x.fill();
+    x.strokeStyle = rgba({ r: 255, g: 255, b: 255, a: 1 }, .55); x.lineWidth = Math.max(1, R / 200); for (let i = 0; i < o.rays; i++) { const a = i / o.rays * Math.PI * 2 + Math.sin(i * 7) * .1, L = R * (.4 + .6 * Math.abs(Math.sin(i * 12.9898))) * .7; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * L, cy + Math.sin(a) * L); x.stroke(); }
+    const ex = r.x + r.w, ey = r.y + r.h; for (let k = 1; k <= o.rings; k++) { const t = k / (o.rings + .5), px = cx + (ex - cx) * t, py = cy + (ey - cy) * t, rr = R * (.06 + .05 * ((k * 37) % 5)); x.strokeStyle = rgba(c, .5); x.lineWidth = Math.max(1, rr / 8); x.beginPath(); x.arc(px, py, rr, 0, 7); x.stroke(); x.fillStyle = rgba(c, .12); x.fill(); }
+  }, { move(p) { this.b = p; requestRender(false); } });
+
+  /* ---------- brushes & pencils ---------- */
+  XT.blobbrush = {
+    down(p) { const L = activeLayer(); this.L = (L && L._blob && L.canvas && !L.locked) ? L : docLayer('فرشاة بقعة'); this.L._blob = true; this.last = p; this.seg(p, p); },
+    seg(a, b) { const L = this.L, x = L.canvas.getContext('2d'); x.save(); x.translate(-L.x, -L.y); x.strokeStyle = fg(); x.lineWidth = S.opts.blobbrush.size; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); x.restore(); touch(L); requestRender(); },
+    move(p) { this.seg(this.last, p); this.last = p; }, up() { if (this.L) commit('فرشاة بقعة'); this.L = null; },
+    overlay(x, z) { brushRing(x, z, S.opts.blobbrush.size); }
+  };
+  XT.shaper = freeTool(pts => {
+    const xs = pts.map(q => q.x), ys = pts.map(q => q.y), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, mx = Math.max(w, h);
+    const closed = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) < mx * .3; const L = docLayer('شكل'), x = L.canvas.getContext('2d'); let kind;
+    if (!closed || Math.min(w, h) < mx * .15) { kind = 'خط'; strokeStyle(x, S.opts.shaper.w); x.beginPath(); x.moveTo(pts[0].x, pts[0].y); x.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y); x.stroke(); }
+    else { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p.x * q.y - q.x * p.y; } const ratio = Math.abs(a / 2) / (w * h || 1); x.fillStyle = fg(); x.beginPath();
+      if (ratio > .86) { kind = 'مستطيل'; x.rect(x0, y0, w, h); } else if (ratio > .64) { kind = 'دائرة'; x.ellipse(x0 + w / 2, y0 + h / 2, w / 2, h / 2, 0, 0, 7); } else { kind = 'مثلث'; const top = pts.reduce((m, q) => q.y < m.y ? q : m); x.moveTo(top.x, y0); x.lineTo(x0 + w, y0 + h); x.lineTo(x0, y0 + h); x.closePath(); }
+      x.fill(); }
+    L.name = kind; touch(L); requestRender(); commit('المشكّل: ' + kind);
+  });
+  XT.smootht = {
+    down(p) { const L = editableLayer(); if (!L) { D.mode = null; return; } this.L = L; this.last = p; this.dab(p); },
+    dab(p) { const L = this.L, o = S.opts.smootht, R = o.size / 2, x0 = Math.max(0, Math.round(p.x - L.x - R)), y0 = Math.max(0, Math.round(p.y - L.y - R)), w = Math.min(L.canvas.width - x0, Math.round(R * 2)), h = Math.min(L.canvas.height - y0, Math.round(R * 2)); if (w < 3 || h < 3) return; const ctx = L.canvas.getContext('2d'), id = ctx.getImageData(x0, y0, w, h), b = new ImageData(new Uint8ClampedArray(id.data), w, h); FILTERS.blurImageData(b, o.strength); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const d = Math.hypot(i - w / 2, j - h / 2) / R; if (d > 1) continue; const f = 1 - d, k = (j * w + i) * 4; for (let c = 0; c < 4; c++) id.data[k + c] = id.data[k + c] * (1 - f) + b.data[k + c] * f; } ctx.putImageData(id, x0, y0); touch(L); },
+    move(p) { const a = this.last, d = Math.hypot(p.x - a.x, p.y - a.y), st = Math.max(2, S.opts.smootht.size * .3); for (let t = st; t <= d; t += st) this.dab({ x: a.x + (p.x - a.x) * t / d, y: a.y + (p.y - a.y) * t / d }); if (d >= st) this.last = p; requestRender(); },
+    up() { if (this.L) commit('تنعيم'); this.L = null; }, overlay(x, z) { brushRing(x, z, S.opts.smootht.size); }
+  };
+  XT.patheraser = {
+    down(p) { const L = editableLayer(); if (!L) { D.mode = null; return; } this.L = L; this.last = p; this.seg(p, p); },
+    seg(a, b) { const L = this.L, x = L.canvas.getContext('2d'); x.save(); x.globalCompositeOperation = 'destination-out'; x.translate(-L.x, -L.y); x.lineWidth = S.opts.patheraser.size; x.lineCap = 'round'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); x.restore(); touch(L); requestRender(); },
+    move(p) { this.seg(this.last, p); this.last = p; }, up() { if (this.L) commit('ممحاة المسار'); this.L = null; }, overlay(x, z) { brushRing(x, z, S.opts.patheraser.size); }
+  };
+  XT.joint = {
+    down(p) { const d = sampleSource(true).data, k = ((p.y | 0) * S.doc.w + (p.x | 0)) * 4; this.c = d[k + 3] > 10 ? { r: d[k], g: d[k + 1], b: d[k + 2], a: 1 } : { ...S.fg }; this.a = p; this.b = p; },
+    move(p) { this.b = p; requestRender(false); },
+    up() { const a = this.a, b = this.b; this.a = null; if (!a || Math.hypot(b.x - a.x, b.y - a.y) < 3) return requestRender(false); const L = docLayer('وصل'), x = L.canvas.getContext('2d'); x.strokeStyle = rgba(this.c, 1); x.lineWidth = S.opts.joint.w; x.lineCap = 'round'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); touch(L); requestRender(); commit('وصل'); },
+    overlay(x, z) { if (this.a) { x.strokeStyle = ACC(); x.lineWidth = 2 / z; x.beginPath(); x.moveTo(this.a.x, this.a.y); x.lineTo(this.b.x, this.b.y); x.stroke(); } }
+  };
+
+  /* ---------- cutting ---------- */
+  function splitBy(clipPath, nameIn) {
+    const L = editableLayer(); if (!L) return; const W = L.canvas.width, H = L.canvas.height, inC = mkCanvas(W, H), ix = inC.getContext('2d');
+    ix.translate(-L.x, -L.y); ix.fill(clipPath); ix.setTransform(1, 0, 0, 1, 0, 0); ix.globalCompositeOperation = 'source-in'; ix.drawImage(L.canvas, 0, 0);
+    if (!contentBounds(inC)) return toast('لا يوجد محتوى في منطقة القص');
+    const lx = L.canvas.getContext('2d'); lx.save(); lx.translate(-L.x, -L.y); lx.globalCompositeOperation = 'destination-out'; lx.fill(clipPath); lx.restore(); touch(L);
+    const N = newLayerObj(L.name + ' — ' + nameIn, inC, L.x, L.y); S.active = L.id; addLayer(N); requestRender(); commit('قص الطبقة');
+  }
+  XT.scissors = {
+    down(p) { this.a = p; this.b = p; }, move(p, e) { let q = p; if (e.shiftKey) { const an = Math.round(Math.atan2(p.y - this.a.y, p.x - this.a.x) / (Math.PI / 4)) * Math.PI / 4, d = Math.hypot(p.x - this.a.x, p.y - this.a.y); q = { x: this.a.x + Math.cos(an) * d, y: this.a.y + Math.sin(an) * d }; } this.b = q; requestRender(false); },
+    up() { const a = this.a, b = this.b; this.a = null; requestRender(false); if (!a || Math.hypot(b.x - a.x, b.y - a.y) < 4) return toast('اسحب خطاً يمر عبر الشكل لقصه نصفين'); const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, B = (S.doc.w + S.doc.h) * 4, P = new Path2D(); P.moveTo(a.x - ux * B, a.y - uy * B); P.lineTo(a.x + ux * B, a.y + uy * B); P.lineTo(a.x + ux * B - uy * B, a.y + uy * B + ux * B); P.lineTo(a.x - ux * B - uy * B, a.y - uy * B + ux * B); P.closePath(); splitBy(P, 'جزء'); },
+    overlay(x, z) { if (this.a) { x.strokeStyle = '#ff3b3b'; x.lineWidth = 1.5 / z; x.setLineDash([6 / z, 4 / z]); x.beginPath(); x.moveTo(this.a.x, this.a.y); x.lineTo(this.b.x, this.b.y); x.stroke(); x.setLineDash([]); } }
+  };
+  XT.knife = freeTool(pts => { const P = new Path2D(); pts.forEach((q, i) => i ? P.lineTo(q.x, q.y) : P.moveTo(q.x, q.y)); P.closePath(); splitBy(P, 'قطعة'); });
+
+  /* ---------- distortion brushes (warp family) ---------- */
+  function distortTool(kind, label) {
+    return {
+      down(p, e) { const L = editableLayer(); if (!L) { D.mode = null; return; } this.L = L; this.last = p; this.cur = p; this.alt = e.altKey; this.dab(p, 0, 0);
+        if (kind !== 'warp') { clearInterval(this.iv); this.iv = setInterval(() => { if (this.L) { this.dab(this.cur, 0, 0); requestRender(); } }, 70); } },
+      dab(p, mx, my) {
+        const L = this.L, o = S.opts[this.key] || S.opts.warpt, R = o.size / 2, st = o.strength * (this.alt ? -1 : 1);
+        const x0 = Math.max(0, Math.floor(p.x - L.x - R)), y0 = Math.max(0, Math.floor(p.y - L.y - R)), x1 = Math.min(L.canvas.width, Math.ceil(p.x - L.x + R)), y1 = Math.min(L.canvas.height, Math.ceil(p.y - L.y + R)), w = x1 - x0, h = y1 - y0; if (w < 3 || h < 3) return;
+        const ctx = L.canvas.getContext('2d'), id = ctx.getImageData(x0, y0, w, h), s = new Uint8ClampedArray(id.data), d = id.data, cx = p.x - L.x - x0, cy = p.y - L.y - y0;
+        const samp = (fx, fy, k) => { fx = Math.max(0, Math.min(w - 1.001, fx)); fy = Math.max(0, Math.min(h - 1.001, fy)); const ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy; for (let c = 0; c < 4; c++) { const a = s[(iy * w + ix) * 4 + c], b = s[(iy * w + ix + 1) * 4 + c], e = s[((iy + 1) * w + ix) * 4 + c], f = s[((iy + 1) * w + ix + 1) * 4 + c]; d[k + c] = (a * (1 - tx) + b * tx) * (1 - ty) + (e * (1 - tx) + f * tx) * ty; } };
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+          const vx = i - cx, vy = j - cy, r = Math.hypot(vx, vy), t = r / R; if (t >= 1) continue; const f = (1 - t) * (1 - t), k = (j * w + i) * 4; let sx = i, sy = j;
+          if (kind === 'warp') { sx = i - mx * f * Math.abs(st) * 1.6; sy = j - my * f * Math.abs(st) * 1.6; }
+          else if (kind === 'twirl') { const a = f * st * .35, cs = Math.cos(a), sn = Math.sin(a); sx = cx + vx * cs - vy * sn; sy = cy + vx * sn + vy * cs; }
+          else if (kind === 'pucker' || kind === 'bloat') { const m = 1 + (kind === 'pucker' ? 1 : -1) * f * Math.abs(st) * .12; sx = cx + vx * m; sy = cy + vy * m; }
+          else if (kind === 'scallop' || kind === 'crystallize') { const an = Math.atan2(vy, vx), wave = .5 + .5 * Math.cos(an * 12), m = 1 + (kind === 'scallop' ? 1 : -1) * f * Math.abs(st) * .18 * wave; sx = cx + vx * m; sy = cy + vy * m; }
+          else if (kind === 'wrinkle') { sx = i + Math.sin((j + p.y) * .35) * f * 6 * Math.abs(st); sy = j + Math.cos((i + p.x) * .35) * f * 6 * Math.abs(st); }
+          samp(sx, sy, k);
+        }
+        ctx.putImageData(id, x0, y0); touch(L);
+      },
+      move(p) { this.cur = p; if (kind !== 'warp') return; const a = this.last, dd = Math.hypot(p.x - a.x, p.y - a.y); if (dd < 2) return; this.dab(a, p.x - a.x, p.y - a.y); this.last = p; requestRender(); },
+      up() { clearInterval(this.iv); if (this.L) commit(label); this.L = null; },
+      overlay(x, z) { brushRing(x, z, (S.opts[this.key] || S.opts.warpt).size); }
+    };
+  }
+  [['warpt', 'warp', 'التواء'], ['reshape', 'warp', 'إعادة تشكيل'], ['twirl', 'twirl', 'دوامة'], ['pucker', 'pucker', 'تجعيد'], ['bloat', 'bloat', 'نفخ'], ['scallop', 'scallop', 'تموج'], ['crystallize', 'crystallize', 'بلورة'], ['wrinkle', 'wrinkle', 'تغضين']].forEach(([id, k, n]) => { XT[id] = distortTool(k, n); XT[id].key = id; });
+
+  /* ---------- live paint ---------- */
+  function regionMask(p, tol) { const data = sampleSource(true); return floodMask(data.data, S.doc.w, S.doc.h, p.x, p.y, tol, true); }
+  XT.livepaint = {
+    down(p) {
+      const arr = regionMask(p, S.opts.livepaint.tol), m = maskFromArray(arr); let L = S.layers.find(l => l._live && S.layers.indexOf(l) === S.layers.length - 1);
+      if (!L) { L = docLayer('طلاء حي'); L._live = true; } const x = L.canvas.getContext('2d'), t = mkCanvas(S.doc.w, S.doc.h), tx = t.getContext('2d');
+      [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => tx.drawImage(m, a, b)); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = fg(); tx.fillRect(0, 0, t.width, t.height);
+      x.drawImage(t, -L.x, -L.y); touch(L); requestRender(); commit('طلاء حي');
+    }
+  };
+  XT.livepaintsel = { down(p, e) { const arr = regionMask(p, S.opts.livepaintsel.tol); setSelection(maskFromArray(arr), null, e.shiftKey ? 'add' : e.altKey ? 'sub' : 'new'); requestRender(false); } };
+
+  /* ---------- perspective selection: move a layer and scale it by depth ---------- */
+  XT.perspsel = {
+    down(p) { const L = layerAt(p) || activeLayer(); if (!L || !L.canvas || L.type === 'adj') { D.mode = null; return; } if (L.type === 'text') rasterize(L); S.active = L.id; const b = contentBounds(L.canvas); if (!b) { D.mode = null; return; } const nc = mkCanvas(b.w, b.h); nc.getContext('2d').drawImage(L.canvas, -b.x, -b.y); Object.assign(this, { L, src: nc, w: b.w, h: b.h, cx: L.x + b.x + b.w / 2, by: L.y + b.y + b.h, p0: p }); const g = S.doc.pgrid; this.hy = g && g.on ? g.hy : S.doc.h * .4; },
+    move(p) { const L = this.L; if (!L) return; const dx = p.x - this.p0.x, dy = p.y - this.p0.y, nb = this.by + dy, k = Math.max(.05, (nb - this.hy) / Math.max(1, this.by - this.hy)), w = Math.max(1, this.w * k), h = Math.max(1, this.h * k); const c = mkCanvas(w, h); c.getContext('2d').drawImage(this.src, 0, 0, w, h); L.canvas = c; L.x = this.cx + dx - w / 2; L.y = nb - h; touch(L); requestRender(); },
+    up() { if (this.L) commit('تحديد المنظور'); this.L = null; }
+  };
+
+  /* ---------- symbol instances (sprayed symbols stay editable) ---------- */
+  const symRender = L => {
+    const x = L.canvas.getContext('2d'); x.clearRect(0, 0, L.canvas.width, L.canvas.height);
+    L._syms.forEach(q => { x.save(); x.translate(q.x - L.x, q.y - L.y); x.rotate(q.r); x.globalAlpha = q.a; if (q.style === 'shadow') { x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = q.s * .15; x.shadowOffsetY = q.s * .08; } else if (q.style === 'glow') { x.shadowColor = rgba(q.c, 1); x.shadowBlur = q.s * .35; }
+      if (q.sym.startsWith('e:')) { x.font = `${q.s}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(q.sym.slice(2), 0, 0); if (q.tint > 0) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = q.a * q.tint; x.fillStyle = rgba(q.c, 1); x.fillRect(-q.s, -q.s, q.s * 2, q.s * 2); } }
+      else { x.fillStyle = rgba(q.c, 1); if (q.sym === 'sparkle') { const P = new Path2D(); for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4, rr = k % 2 ? q.s * .14 : q.s / 2; k ? P.lineTo(Math.cos(an) * rr, Math.sin(an) * rr) : P.moveTo(rr, 0); } P.closePath(); x.fill(P); } else x.fill(shapePath(q.sym, -q.s / 2, -q.s / 2, q.s, q.s, { radius: 10, sides: 6, points: 5 })); }
+      x.restore(); });
+    touch(L);
+  };
+  XT.symspray = {
+    down(p) { const A = activeLayer(); this.L = A && A._syms && !A.locked ? A : docLayer('مجموعة رموز'); this.L._syms = this.L._syms || []; this.last = p; this.spray(p); },
+    spray(p) { const o = S.opts.symspray, jit = v => clamp(v + (Math.random() - .5) * 255 * o.tint, 0, 255);
+      for (let i = 0; i < o.density; i++) { const r = o.size * o.scatter * Math.sqrt(Math.random()), a = Math.random() * 7, s = o.size * (1 - o.vary / 2 + Math.random() * o.vary); this.L._syms.push({ x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r, s, r: o.rot ? Math.random() * 7 : 0, a: 1, sym: o.sym, c: { r: jit(S.fg.r), g: jit(S.fg.g), b: jit(S.fg.b), a: 1 }, tint: 0, style: '' }); }
+      symRender(this.L); requestRender(); },
+    move(p) { const d = Math.hypot(p.x - this.last.x, p.y - this.last.y); if (d < S.opts.symspray.size * .6) return; this.last = p; this.spray(p); },
+    up() { if (this.L) commit('رش الرموز'); this.L = null; }
+  };
+  function symTool(fn, label) {
+    return {
+      down(p, e) { const L = activeLayer(); if (!L || !L._syms) { D.mode = null; return toast('اختر طبقة «مجموعة رموز» (ارسم رموزاً بأداة رش الرموز أولاً)'); } this.L = L; this.last = p; this.alt = e.altKey; this.apply(p, 0, 0); },
+      apply(p, dx, dy) { const o = S.opts[this.key], R = o.size / 2; this.L._syms.forEach(q => { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d > R) return; fn(q, (1 - d / R) * o.strength, p, dx, dy, this.alt, o); }); symRender(this.L); requestRender(); },
+      move(p) { const dx = p.x - this.last.x, dy = p.y - this.last.y; if (Math.hypot(dx, dy) < 2) return; this.apply(p, dx, dy); this.last = p; },
+      up() { if (this.L) commit(label); this.L = null; }, overlay(x, z) { brushRing(x, z, S.opts[this.key].size); }
+    };
+  }
+  const SYMT = {
+    symshift: [(q, f, p, dx, dy) => { q.x += dx * f; q.y += dy * f; }, 'إزاحة الرموز'],
+    symscrunch: [(q, f, p, dx, dy, alt) => { const k = .12 * f * (alt ? -1 : 1); q.x += (p.x - q.x) * k; q.y += (p.y - q.y) * k; }, 'تجميع الرموز'],
+    symsize: [(q, f, p, dx, dy, alt) => { q.s = Math.max(4, q.s * (1 + (alt ? -1 : 1) * .06 * f)); }, 'تحجيم الرموز'],
+    symspin: [(q, f, p, dx, dy, alt) => { if (dx || dy) q.r += (Math.atan2(dy, dx) - q.r) * .15 * f; else q.r += (alt ? -1 : 1) * .1 * f; }, 'تدوير الرموز'],
+    symstain: [(q, f, p, dx, dy, alt) => { if (alt) { q.tint = Math.max(0, q.tint - .1 * f); return; } ['r', 'g', 'b'].forEach(c => q.c[c] += (S.fg[c] - q.c[c]) * .15 * f); q.tint = Math.min(1, q.tint + .06 * f); }, 'تلوين الرموز'],
+    symscreen: [(q, f, p, dx, dy, alt) => { q.a = clamp(q.a + (alt ? 1 : -1) * .06 * f, .05, 1); }, 'شفافية الرموز'],
+    symstyle: [(q, f, p, dx, dy, alt, o) => { q.style = alt ? '' : o.style; }, 'تنسيق الرموز']
+  };
+  Object.keys(SYMT).forEach(k => { XT[k] = symTool(...SYMT[k]); XT[k].key = k; });
+
+  /* ---------- graphs: more kinds incl. stacked / scatter / radar ---------- */
+  const gDraw = XT.graph.draw.bind(XT.graph);
+  XT.graph.draw = function (r) {
+    const o = S.opts.graph; if (!['stackcol', 'stackbar', 'scatter', 'radar'].includes(o.kind)) return gDraw(r);
+    const rows = this.data.split('\n').map(s => { const m = s.split(/[:：]/); if (m.length < 2) return null; const v = m.slice(1).join(':').split(/[,،\s]+/).map(parseFloat).filter(n => !isNaN(n)); return v.length ? { n: m[0].trim(), v } : null; }).filter(Boolean);
+    if (!rows.length) return toast('لا توجد بيانات صالحة'); const L = docLayer('رسم بياني'), x = L.canvas.getContext('2d'), fs = Math.max(10, Math.min(r.w, r.h) / 18), ink = fg(), ns = Math.max(...rows.map(d => d.v.length));
+    const pal = i => `hsl(${(210 + i * 360 / Math.max(ns, rows.length) * .8) % 360},65%,52%)`; x.font = `600 ${fs}px "IBM Plex Sans Arabic",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (o.kind === 'radar') { const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = Math.min(r.w, r.h) / 2 - fs * 2, n = rows.length, mx = Math.max(...rows.flatMap(d => d.v)) || 1; x.strokeStyle = ink; x.globalAlpha = .25; for (let k = 1; k <= 4; k++) { x.beginPath(); for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / n; x.lineTo(cx + Math.cos(a) * R * k / 4, cy + Math.sin(a) * R * k / 4); } x.stroke(); } x.globalAlpha = 1;
+      for (let s = 0; s < ns; s++) { x.beginPath(); rows.forEach((d, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, v = (d.v[s] || 0) / mx * R; x.lineTo(cx + Math.cos(a) * v, cy + Math.sin(a) * v); }); x.closePath(); x.fillStyle = pal(s); x.globalAlpha = .35; x.fill(); x.globalAlpha = 1; x.strokeStyle = pal(s); x.lineWidth = 2; x.stroke(); }
+      if (o.labels) rows.forEach((d, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; x.fillStyle = ink; x.fillText(d.n, cx + Math.cos(a) * (R + fs * 1.2), cy + Math.sin(a) * (R + fs * 1.2)); }); }
+    else { const lab = o.labels ? fs * 1.8 : 0, horiz = o.kind === 'stackbar', R = { x: r.x + (horiz ? r.w * .22 : lab * .4), y: r.y + lab * .4, w: r.w - (horiz ? r.w * .22 : lab * .4), h: r.h - lab * 1.4 };
+      x.strokeStyle = ink; x.lineWidth = Math.max(1, fs / 8); x.beginPath(); x.moveTo(R.x, R.y); x.lineTo(R.x, R.y + R.h); x.lineTo(R.x + R.w, R.y + R.h); x.stroke();
+      if (o.kind === 'scatter') { const pts = rows.map(d => ({ n: d.n, x: d.v.length > 1 ? d.v[0] : rows.indexOf(d), y: d.v.length > 1 ? d.v[1] : d.v[0] })), mxX = Math.max(...pts.map(q => q.x)) || 1, mxY = Math.max(...pts.map(q => q.y)) || 1; pts.forEach((q, i) => { const px = R.x + q.x / mxX * R.w * .95, py = R.y + R.h - q.y / mxY * R.h * .95; x.beginPath(); x.arc(px, py, fs / 2.4, 0, 7); x.fillStyle = pal(i); x.fill(); if (o.labels) { x.fillStyle = ink; x.fillText(q.n, px, py - fs); } }); }
+      else { const tot = rows.map(d => d.v.reduce((a, b) => a + Math.max(0, b), 0)), mx = Math.max(...tot) || 1, n = rows.length;
+        rows.forEach((d, i) => { let acc = 0; d.v.forEach((v, s) => { const len = Math.max(0, v) / mx * (horiz ? R.w : R.h) * .92; x.fillStyle = pal(s); if (horiz) { const bh = R.h / n; x.fillRect(R.x + acc, R.y + i * bh + bh * .15, len, bh * .7); } else { const bw = R.w / n; x.fillRect(R.x + i * bw + bw * .15, R.y + R.h - acc - len, bw * .7, len); } acc += len; });
+          if (o.labels) { x.fillStyle = ink; if (horiz) { const bh = R.h / n; x.textAlign = 'right'; x.fillText(d.n, R.x - fs * .4, R.y + i * bh + bh / 2); x.textAlign = 'center'; } else { const bw = R.w / n; x.fillText(d.n, R.x + i * bw + bw / 2, R.y + R.h + fs * .9); } } }); } }
+    touch(L); requestRender(); commit('رسم بياني');
+  };
+  const gDlg = XT.graph.dialog.bind(XT.graph);
+  XT.graph.dialog = function (r) { gDlg(r); const sel = $('#grK'); if (!sel) return; [['stackcol', 'أعمدة مكدسة'], ['stackbar', 'أشرطة مكدسة'], ['scatter', 'مبعثر'], ['radar', 'راداري']].forEach(([v, n]) => { const op = document.createElement('option'); op.value = v; op.textContent = n; sel.appendChild(op); }); sel.value = S.opts.graph.kind; const hint = document.createElement('div'); hint.className = 'note'; hint.textContent = 'للمكدس والراداري اكتب عدة قيم بعد النقطتين مفصولة بفواصل، مثل: يناير: 10, 20, 15'; sel.closest('.aix-form').appendChild(hint); };
+
+  /* ---------- print tiling overlay ---------- */
+  const PAGES = { a4: [210, 297], a3: [297, 420], letter: [216, 279] };
+  XT.printtile = { down() { S.opts.printtile.on = !S.opts.printtile.on; requestRender(false); UI.buildOptbar(); } };
+  TOOLS_OVERLAY = (orig => function () {
+    orig(); const o = S.opts.printtile; if (S.tool !== 'printtile' || !o.on || !S.doc) return; const z = S.zoom, x = vctx; let [pw, ph] = PAGES[o.page]; if (o.land) [pw, ph] = [ph, pw]; const dpi = S.doc.dpi || 150, W = pw / 25.4 * dpi, H = ph / 25.4 * dpi;
+    x.save(); x.setTransform(DPR * z, 0, 0, DPR * z, DPR * S.panX, DPR * S.panY); x.strokeStyle = '#2f80ed'; x.lineWidth = 1.5 / z; x.setLineDash([8 / z, 5 / z]); x.font = `${12 / z}px sans-serif`; x.fillStyle = '#2f80ed'; let n = 0;
+    for (let yy = 0; yy < S.doc.h; yy += H) for (let xx = 0; xx < S.doc.w; xx += W) { n++; x.strokeRect(xx, yy, W, H); x.fillText('صفحة ' + n, xx + 8 / z, yy + 18 / z); } x.restore();
+  })(TOOLS_OVERLAY);
+
+  /* ---------- help ---------- */
+  const H = (d, s) => [d, s];
+  Object.assign(TOOL_HELP, {
+    groupsel: H('تختار أي عنصر بالنقر عليه مباشرة وتحرّكه، حتى لو لم تكن طبقته محددة.', ['انقر على العنصر لتحديد طبقته.', 'اسحب لتحريكه.']),
+    addanchor: H('تضيف نقطة جديدة على مسار القلم.', ['ارسم مساراً بأداة القلم.', 'انقر على المسار لإضافة نقطة.']),
+    delanchor: H('تحذف نقطة من مسار القلم.', ['انقر على النقطة لحذفها.']),
+    anchorpt: H('تحوّل النقطة بين حادة ومنحنية.', ['انقر على نقطة لجعلها حادة.', 'اسحب من النقطة لعمل منحنى.']),
+    areatype: H('نص يلتف داخل مستطيل ترسمه.', ['اسحب مستطيلاً.', 'اكتب النص فيلتف داخله.']),
+    typepath: H('نص يمشي على مسار ترسمه بيدك.', ['ارسم المسار.', 'اكتب النص.']),
+    vareatype: H('نص عمودي داخل مستطيل.', ['اسحب مستطيلاً.', 'اكتب النص.']),
+    vtypepath: H('حروف عمودية على مسار.', ['ارسم المسار.', 'اكتب النص.']),
+    touchtype: H('تفكك النص إلى حروف مستقلة لتحرك وتدوّر كل حرف وحده.', ['انقر على طبقة نص.', 'حرّك الحروف بأداة التحديد.']),
+    arct: H('ترسم قوساً.', ['اسحب لتحديد حجم القوس.']), spiralt: H('ترسم حلزوناً.', ['اسحب من المركز للخارج.']),
+    rectgrid: H('ترسم شبكة مستطيلة.', ['اسحب لتحديد حجمها.', 'غيّر الصفوف والأعمدة من الشريط العلوي.']), polargrid: H('ترسم شبكة دوائر وأشعة.', ['اسحب لتحديد حجمها.']),
+    flare: H('ترسم توهجاً ضوئياً بأشعة وحلقات.', ['انقر في مكان المصدر واسحب باتجاه الحلقات.']),
+    blobbrush: H('فرشاة ترسم أشكالاً معبأة متصلة.', ['ارسم؛ الضربات المتتالية تندمج في نفس الطبقة.']),
+    shaper: H('ارسم شكلاً تقريبياً بيدك فيتحول لشكل هندسي نظيف.', ['ارسم مستطيلاً أو دائرة أو مثلثاً أو خطاً بشكل تقريبي.']),
+    smootht: H('تنعّم الحواف الخشنة.', ['مرّر فوق الحواف.']), patheraser: H('تمسح على طول مسار يدك.', ['اسحب فوق ما تريد مسحه.']),
+    joint: H('تصل بين نقطتين بخط بلون نقطة البداية.', ['اسحب من طرف إلى طرف.']),
+    scissors: H('تقص الطبقة إلى طبقتين على طول خط.', ['اسحب خطاً يعبر الشكل.']), knife: H('تقطع جزءاً حراً من الطبقة إلى طبقة جديدة.', ['ارسم حول الجزء المراد قطعه.']),
+    reshape: H('تدفع جزءاً من الشكل لإعادة تشكيله.', ['اسحب الجزء في الاتجاه المطلوب.']),
+    warpt: H('تدفع البكسلات مع حركة يدك.', ['اسحب ببطء.']), twirl: H('تلف المحتوى كدوامة.', ['اضغط مطولاً أو اسحب. Alt لعكس الاتجاه.']),
+    pucker: H('تشفط المحتوى نحو المركز.', ['اضغط مطولاً فوق المكان.']), bloat: H('تنفخ المحتوى للخارج.', ['اضغط مطولاً فوق المكان.']),
+    scallop: H('تضيف تموجات منحنية للحواف.', ['اضغط مطولاً فوق الحافة.']), crystallize: H('تضيف نتوءات حادة للحواف.', ['اضغط مطولاً فوق الحافة.']), wrinkle: H('تضيف تغضنات عشوائية.', ['اسحب فوق المكان.']),
+    puppet: H('تحرك أجزاء الصورة بدبابيس.', ['ضع الدبابيس واسحبها.']),
+    livepaint: H('تلوّن أي منطقة مغلقة بنقرة مثل دفتر التلوين.', ['اختر اللون.', 'انقر داخل المنطقة.']), livepaintsel: H('تحدد منطقة مغلقة بنقرة.', ['انقر داخل المنطقة. Shift للإضافة وAlt للطرح.']),
+    perspsel: H('تحرك عنصراً على شبكة المنظور فيصغر كلما ابتعد نحو الأفق.', ['فعّل شبكة المنظور.', 'اسحب العنصر للأعلى أو الأسفل.']),
+    symshift: H('تزيح الرموز مع حركة يدك.', ['اختر طبقة الرموز واسحب.']), symscrunch: H('تجمع الرموز نحو الفرشاة، Alt لتفريقها.', ['اضغط واسحب فوق الرموز.']),
+    symsize: H('تكبّر الرموز، Alt للتصغير.', ['مرّر فوق الرموز.']), symspin: H('تدوّر الرموز باتجاه السحب.', ['اسحب فوق الرموز.']),
+    symstain: H('تلوّن الرموز باللون الأمامي، Alt لإزالة التلوين.', ['اختر لوناً ومرّر فوق الرموز.']), symscreen: H('تقلل شفافية الرموز، Alt لزيادتها.', ['مرّر فوق الرموز.']),
+    symstyle: H('تضيف ظلاً أو توهجاً للرموز، Alt لإزالته.', ['اختر النمط ومرّر فوق الرموز.']),
+    printtile: H('تعرض حدود صفحات الطباعة فوق التصميم.', ['اختر حجم الورق والاتجاه.'])
+  });
+
+  /* ---------- option bars ---------- */
+  UI.buildOptbar = (orig => function () {
+    orig.call(UI); if (TF.active) return; const t = S.tool, o = S.opts[t], bar = $('#optbar'), add = (...e) => e.forEach(x => bar.appendChild(x)), note = s => { const n = document.createElement('span'); n.className = 'ctl'; n.textContent = s; return n; };
+    if (NEW2[t] && TOOL_HELP[t]) add(note(TOOL_HELP[t][1][0]));
+    if (['areatype', 'typepath', 'vareatype', 'vtypepath'].includes(t)) add(ctlRange('حجم الخط', o, 'size', 8, 300, 1, px));
+    if (t === 'arct') add(ctlRange('السماكة', o, 'w', 1, 80, 1, px), ctlCheck('محدب', o, 'convex'), ctlCheck('مغلق (معبأ)', o, 'closed'));
+    if (t === 'spiralt') add(ctlRange('السماكة', o, 'w', 1, 60, 1, px), ctlRange('اللفات', o, 'turns', 1, 12));
+    if (t === 'rectgrid') add(ctlRange('السماكة', o, 'w', 1, 30, 1, px), ctlRange('الصفوف', o, 'rows', 1, 30), ctlRange('الأعمدة', o, 'cols', 1, 30), ctlCheck('إطار', o, 'frame'));
+    if (t === 'polargrid') add(ctlRange('السماكة', o, 'w', 1, 30, 1, px), ctlRange('الحلقات', o, 'rings', 1, 20), ctlRange('الأشعة', o, 'spokes', 0, 36));
+    if (t === 'flare') add(ctlRange('الأشعة', o, 'rays', 0, 60), ctlRange('الحلقات', o, 'rings', 0, 8), ctlRange('التوهج', o, 'glow', .1, 1, .05, pct));
+    if (t === 'blobbrush') add(ctlRange('الحجم', o, 'size', 2, 300, 1, px));
+    if (t === 'shaper' || t === 'joint') add(ctlRange('سماكة الخط', o, 'w', 1, 60, 1, px));
+    if (t === 'smootht') add(ctlRange('الحجم', o, 'size', 6, 300, 1, px), ctlRange('القوة', o, 'strength', 1, 8));
+    if (t === 'patheraser') add(ctlRange('الحجم', o, 'size', 2, 200, 1, px));
+    if (['warpt', 'reshape', 'twirl', 'pucker', 'bloat', 'scallop', 'crystallize', 'wrinkle', 'symshift', 'symscrunch', 'symsize', 'symspin', 'symstain', 'symscreen', 'symstyle'].includes(t)) add(ctlRange('الحجم', o, 'size', 10, 500, 1, px), ctlRange('القوة', o, 'strength', .05, 1, .05, pct));
+    if (t === 'symstyle') add(ctlSeg(o, 'style', [['shadow', 'ظل'], ['glow', 'توهج']]));
+    if (t === 'livepaint' || t === 'livepaintsel') add(ctlRange('الحساسية', o, 'tol', 0, 120));
+    if (t === 'printtile') add(ctlSeg(o, 'page', [['a4', 'A4'], ['a3', 'A3'], ['letter', 'Letter']], () => requestRender(false)), ctlCheck('أفقي', o, 'land', () => requestRender(false)), btn(o.on ? 'إخفاء الصفحات' : 'إظهار الصفحات', () => { o.on = !o.on; requestRender(false); UI.buildOptbar(); }));
+    if (['addanchor', 'delanchor', 'anchorpt'].includes(t)) add(btn('تحديد', () => PEN.act('sel'), 'btn sm primary'), btn('تعبئة', () => PEN.act('fill')), btn('حدّ', () => PEN.act('stroke')), btn('شكل جديد', () => PEN.act('shape')));
+  })(UI.buildOptbar);
 })();
 
 boot();
