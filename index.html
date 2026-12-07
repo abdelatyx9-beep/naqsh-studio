@@ -2389,7 +2389,7 @@ async function boot() {
   if (ok) { const all = (await DB.all('projects').catch(() => [])) || []; const last = LS.get('naqsh.lastDesign'); const rec = all.find(p => p.id === last) || all.filter(p => p.kind === 'design').sort((a, b) => b.updated - a.updated)[0]; if (rec) { try { await loadDesign(rec); loaded = true; } catch { } } }
   if (!loaded) sampleDesign();
   if (window.VID) await VID.init();
-  { const w0 = LS.get('naqsh.ws') || 'vector'; if (w0 !== 'design') switchWs(w0); }
+  { let w0 = LS.get('naqsh.ws') || 'vector'; if (!LS.get('naqsh.vx.v1')) { LS.set('naqsh.vx.v1', '1'); w0 = 'vector'; } if (w0 !== 'design') switchWs(w0); }
   PREF.apply(); const hadWork = !!(LS.get('naqsh.lastDesign') || LS.get('naqsh.lastVideo')); if (PREF.o.home && !hadWork && !$('#ws-design').hidden) HOME.show(); else toast('أكمل من حيث توقفت — زر «الرئيسية» يعرض كل مشاريعك', 3200);
   const lt = LS.get('naqsh.tab'); if (lt && lt !== 'undo' && lt !== 'layers' && !MOBILE()) PANELS.show(lt);
 }
